@@ -116,6 +116,15 @@ const focosHero = [
     <a href="#contacto" class="mobile-link mobile-link--cta">Ser voluntario</a>
   </div>
 
+  <a class="campaign-banner" href="/lukaton">
+    <span class="campaign-icon"><LucideIcon name="Gift" size={22} /></span>
+    <span>
+      <strong>Lukatón Navideña 2026</strong>
+      <small>Desde $1.000, haz posible la fiesta de Navidad de Renacer.</small>
+    </span>
+    <LucideIcon name="ArrowRight" size={20} />
+  </a>
+
   <section class="hero" id="nosotros">
     <div class="hero-backdrop"></div>
     <div class="hero-pointer-glow" aria-hidden="true"></div>
@@ -371,6 +380,41 @@ const focosHero = [
     background:
       radial-gradient(circle at top left, rgba(18, 74, 214, 0.14), transparent 18%),
       linear-gradient(180deg, #edf4ff 0%, #f5f9ff 26%, #eef4ff 100%);
+  }
+
+  .campaign-banner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.65rem, 2vw, 1rem);
+    margin: 1rem clamp(1rem, 3vw, 2rem);
+    padding: 0.8rem clamp(0.85rem, 2vw, 1.2rem);
+    border-radius: 1rem;
+    background: #123e34;
+    color: #fffaf1;
+  }
+
+  .campaign-banner:hover {
+    background: #1d5244;
+  }
+
+  .campaign-icon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: #ffd38a;
+    color: #123e34;
+  }
+
+  .campaign-banner strong,
+  .campaign-banner small {
+    display: block;
+  }
+
+  .campaign-banner strong {
+    color: #ffd38a;
   }
 
   .topbar {

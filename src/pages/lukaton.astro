@@ -1,0 +1,222 @@
+---
+import LucideIcon from '../components/LucideIcon.astro';
+import Layout from '../layouts/Layout.astro';
+
+const photo = '/uploads/programas/navidad-solidaria/p.jpeg';
+const checkout = 'https://app.reveniu.com/checkout-custom-link/xJLtn9DYU7iT1FL81lmHthgaQRVzoeFj';
+---
+
+<Layout
+  title="Lukatón Navideña 2026 | Centro Renacer Quillota"
+  description="Desde $1.000 puedes ayudar a preparar la fiesta de Navidad para los niños y niñas de Renacer en Quillota."
+  image={photo}
+>
+  <main class="campaign">
+    <div class="campaign-shell">
+      <a class="back-link" href="/">
+        <LucideIcon name="ArrowLeft" size={18} />
+        Volver a Renacer
+      </a>
+
+      <header class="campaign-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <LucideIcon name="Sparkles" size={17} />
+            Navidad solidaria · Quillota
+          </p>
+          <h1>Lukatón Navideña <span>2026</span></h1>
+          <p class="hero-lead">
+            Con una luca ya puedes ser parte de la fiesta de Navidad de Renacer.
+            Entre todos podemos regalarles a los niños y niñas una tarde para jugar, reír y celebrar juntos.
+          </p>
+        </div>
+        <img
+          src={photo}
+          alt="Voluntarios de Renacer junto a los regalos de Navidad"
+          width="1280"
+          height="960"
+        />
+      </header>
+
+      <section class="campaign-details" aria-labelledby="funding-title">
+        <div>
+          <p class="eyebrow">Tu aporte hace posible la fiesta</p>
+          <h2 id="funding-title">Una tarde de juegos y sorpresas</h2>
+        </div>
+        <ul>
+          <li><LucideIcon name="PartyPopper" /> Juegos inflables y espectáculo de circo</li>
+          <li><LucideIcon name="IceCreamCone" /> Helados y dulces para compartir</li>
+          <li><LucideIcon name="Gift" /> Premios para las actividades</li>
+        </ul>
+      </section>
+
+      <section class="donation" aria-labelledby="donation-title">
+        <p class="eyebrow">Aporte único</p>
+        <h2 id="donation-title">Súmate desde $1.000</h2>
+        <p>Elige cuánto aportar, entre $1.000 y $1.000.000 CLP.</p>
+        <a class="donation-link" href={checkout} rel="nofollow sponsored">
+          Aportar en Reveniu
+          <LucideIcon name="ArrowUpRight" size={19} />
+        </a>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .campaign {
+    min-height: 100vh;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    background:
+      radial-gradient(ellipse at top right, #f8e5c9, transparent 48%),
+      linear-gradient(180deg, #fffaf1, #fefdf9);
+  }
+
+  .campaign-shell {
+    width: min(100%, 64rem);
+    margin: 0 auto;
+  }
+
+  .back-link,
+  .eyebrow,
+  .donation-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+  }
+
+  .back-link {
+    margin-bottom: 1.25rem;
+    color: #235747;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .campaign-hero {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: #123e34;
+    color: #fffaf1;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-copy,
+  .campaign-details,
+  .donation {
+    padding: clamp(1.4rem, 5vw, 3rem);
+  }
+
+  .hero-copy {
+    align-self: center;
+  }
+
+  .campaign-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: #235747;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-copy .eyebrow,
+  h1 span {
+    color: #ffd38a;
+  }
+
+  h1,
+  h2 {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.045em;
+  }
+
+  h1 {
+    margin: 0.75rem 0 1rem;
+    font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+    line-height: 1.04;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  h2 {
+    margin: 0.55rem 0 0;
+    color: #123e34;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .hero-lead {
+    margin: 0;
+    max-width: 44ch;
+    line-height: 1.65;
+  }
+
+  .campaign-details {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .campaign-details ul {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .campaign-details li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+  }
+
+  .campaign-details li :global(svg) {
+    flex-shrink: 0;
+    color: #a1333f;
+  }
+
+  .donation {
+    border: 1px solid #eadbc8;
+    border-radius: 1.5rem;
+    background: #fff6e6;
+    text-align: center;
+  }
+
+  .donation-link {
+    padding: 0.85rem 1.3rem;
+    border-radius: 999px;
+    background: #a1333f;
+    color: #fff;
+  }
+
+  .donation-link:hover {
+    background: #80232e;
+  }
+
+  @media (max-width: 700px) {
+    .campaign-hero,
+    .campaign-details {
+      grid-template-columns: 1fr;
+    }
+
+    .campaign-hero img {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>
