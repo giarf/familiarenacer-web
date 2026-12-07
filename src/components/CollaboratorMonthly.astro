@@ -4,7 +4,6 @@ import LucideIcon from './LucideIcon.astro';
 import logoRenacer from '../assets/logo-renacer-sin-fondo.png';
 
 const whatsappNumero = '56976233481';
-const whatsappContactoHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, quiero hacer una consulta.')}`;
 const whatsappMensualHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, tengo una duda sobre el aporte mensual.')}`;
 
 const SUGERIDO = 'Brote de Esperanza';
@@ -54,28 +53,6 @@ const donationLinks = [
   },
 ];
 
-const destinos = [
-  {
-    nombre: 'Comedor Solidario',
-    texto: 'Alrededor de 60 almuerzos calientes, tres veces por semana, en más de 10 sectores de Quillota.',
-    href: '/programas/comedor-solidario/',
-  },
-  {
-    nombre: 'Canasta Familiar',
-    texto: 'Mercadería, frutas, verduras y artículos de higiene y aseo para familias que lo necesitan.',
-    href: '/programas/canasta-familiar/',
-  },
-  {
-    nombre: 'Ropero Solidario',
-    texto: 'Ropa en buen estado, seleccionada y entregada con respeto a necesidades reales.',
-    href: '/programas/ropero-solidario/',
-  },
-  {
-    nombre: 'Niños, niñas y jóvenes',
-    texto: 'Espacios de juego y aprendizaje como la Sala del Juguete y Germinando Sueños.',
-    href: '/#proyectos',
-  },
-];
 ---
 
 <div class="monthly-page">
@@ -93,63 +70,15 @@ const destinos = [
     </a>
     <nav class="topbar-links" aria-label="Principal">
       <a class="topbar-text" href="/historia/">Historia</a>
-      <a class="topbar-cta" href="/#donar">
-        <LucideIcon name="HeartHandshake" size={18} />
-        <span>Donar <span class="hide-sm">a Renacer</span></span>
-      </a>
+      <a class="topbar-text" href="/">Volver<span class="hide-sm"> a Renacer</span></a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="mensual-titulo">
-      <div class="hero-copy">
-        <h1 id="mensual-titulo">Hazte colaborador mensual de Renacer.</h1>
-        <p class="hero-lead">
-          Con un aporte fijo cada mes nos ayudas a planificar el Comedor Solidario, la Canasta
-          Familiar y el resto de los programas que acompañan a las familias de Quillota durante
-          todo el año.
-        </p>
-        <div class="hero-actions">
-          <a class="primary-action" href="#tramos">
-            Elegir mi aporte mensual
-            <LucideIcon name="ArrowDown" size={18} />
-          </a>
-          <a class="secondary-action" href="/#donar">¿Prefieres un aporte único?</a>
-        </div>
-        <ul class="trust-list">
-          <li>
-            <LucideIcon name="ShieldCheck" size={18} />
-            Pago seguro a través de Reveniu
-          </li>
-          <li>
-            <LucideIcon name="Repeat" size={18} />
-            Desde $1.000 al mes, tú eliges el tramo
-          </li>
-          <li>
-            <LucideIcon name="MessageCircle" size={18} />
-            ¿Dudas? Te respondemos por WhatsApp
-          </li>
-        </ul>
-      </div>
-      <figure class="hero-photo">
-        <img
-          src="/uploads/programas/comedor-solidario/comedor-accion.jpeg"
-          alt="Una voluntaria de Renacer mete una bandeja al horno de barro para el Comedor Solidario"
-          width="1280"
-          height="720"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </figure>
-    </section>
-
     <section class="section tiers-section" id="tramos" aria-labelledby="tramos-titulo">
       <div class="section-heading">
-        <h2 id="tramos-titulo">Elige tu aporte mensual.</h2>
-        <p>
-          Ordenados de menor a mayor. Al elegir uno se abre Reveniu para completar tu
-          suscripción en una pestaña nueva.
-        </p>
+        <h1 id="tramos-titulo">Elige tu aporte mensual.</h1>
+        <p>Desde $1.000 al mes. El pago se completa de forma segura en Reveniu.</p>
       </div>
 
       <ul class="tiers" role="list">
@@ -185,50 +114,6 @@ const destinos = [
       </p>
     </section>
 
-    <section class="section destino-section" aria-labelledby="destino-titulo">
-      <div class="section-heading">
-        <h2 id="destino-titulo">Tu aporte llega a la acogida de cada día.</h2>
-        <p>
-          Un ingreso constante nos permite sostener los programas de Renacer en Quillota, que
-          funcionan desde 2002.
-        </p>
-      </div>
-      <ul class="destinos" role="list">
-        {destinos.map((destino) => (
-          <li>
-            <a href={destino.href}>
-              <strong>
-                {destino.nombre}
-                <LucideIcon name="ArrowRight" size={17} />
-              </strong>
-              <span>{destino.texto}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="section help-section" aria-labelledby="ayuda-titulo">
-      <div class="help-band">
-        <div>
-          <h2 id="ayuda-titulo">¿Prefieres otra forma de ayudar?</h2>
-          <p>
-            Puedes hacer un aporte único con el monto que tú elijas, o escribirnos si quieres
-            coordinar una donación directa, una alianza o resolver una duda.
-          </p>
-        </div>
-        <div class="help-actions">
-          <a class="primary-action" href="/#donar">
-            <LucideIcon name="HeartHandshake" size={18} />
-            Hacer un aporte único
-          </a>
-          <a class="secondary-action" href={whatsappContactoHref} target="_blank" rel="noopener noreferrer">
-            <LucideIcon name="MessageCircle" size={18} />
-            Escríbenos por WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -318,10 +203,7 @@ const destinos = [
     color: #0a36b3;
   }
 
-  /* Botones */
-  .topbar-cta,
-  .primary-action,
-  .secondary-action {
+ .secondary-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -336,17 +218,7 @@ const destinos = [
       color 180ms ease;
   }
 
-  .topbar-cta,
-  .primary-action {
-    background: linear-gradient(180deg, #1c4fe0 0%, #0834b7 100%);
-    color: #ffffff;
-    box-shadow: 0 16px 30px rgba(8, 52, 183, 0.24);
-  }
 
-  .topbar-cta {
-    font-size: 0.9rem;
-    padding-block: 0.7rem;
-  }
 
   .secondary-action {
     border: 1px solid rgba(8, 52, 183, 0.18);
@@ -354,8 +226,6 @@ const destinos = [
     color: #16305a;
   }
 
-  .topbar-cta:hover,
-  .primary-action:hover,
   .secondary-action:hover {
     transform: translateY(-2px);
   }
@@ -366,8 +236,6 @@ const destinos = [
     border-radius: 0.5rem;
   }
 
-  .topbar-cta:focus-visible,
-  .primary-action:focus-visible,
   .secondary-action:focus-visible {
     border-radius: 999px;
   }
@@ -381,74 +249,14 @@ const destinos = [
     color: #10214b;
   }
 
-  /* Hero */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: center;
-    width: min(100%, 1180px);
-    margin: 0 auto;
-    padding: clamp(2rem, 5vw, 4rem) 1.5rem 1rem;
-  }
 
-  .hero h1 {
-    max-width: 15ch;
-    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
-    line-height: 1.04;
-  }
 
-  .hero-lead {
-    max-width: 34rem;
-    margin: 1rem 0 0;
-    color: #3a4a63;
-    font-size: clamp(1rem, 1.2vw, 1.08rem);
-    line-height: 1.7;
-  }
 
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.4rem;
-  }
 
-  .trust-list {
-    display: grid;
-    gap: 0.45rem;
-    margin: 1.5rem 0 0;
-    padding: 0;
-    list-style: none;
-    color: #2c3c58;
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
 
-  .trust-list li {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-  }
 
-  .trust-list :global(svg) {
-    flex: none;
-    color: #0834b7;
-  }
 
-  .hero-photo {
-    margin: 0;
-    overflow: hidden;
-    border-radius: 1.75rem;
-    box-shadow: 0 24px 50px rgba(16, 46, 120, 0.16);
-  }
 
-  .hero-photo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 40% center;
-  }
 
   /* Secciones */
   .section,
@@ -459,7 +267,7 @@ const destinos = [
   }
 
   .section {
-    padding-top: clamp(3rem, 7vw, 5rem);
+    padding-top: clamp(1.5rem, 4vw, 3rem);
     scroll-margin-top: 4.5rem;
   }
 
@@ -468,14 +276,12 @@ const destinos = [
     margin-bottom: 1.5rem;
   }
 
-  .section-heading h2,
-  .help-band h2 {
-    font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  .section-heading h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
     line-height: 1.06;
   }
 
-  .section-heading p,
-  .help-band p {
+  .section-heading p {
     margin: 0.8rem 0 0;
     color: #3a4a63;
     line-height: 1.7;
@@ -584,74 +390,16 @@ const destinos = [
     text-underline-offset: 3px;
   }
 
-  /* Destino */
-  .destinos {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 2rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid rgba(8, 52, 183, 0.14);
-  }
 
-  .destinos li {
-    border-bottom: 1px solid rgba(8, 52, 183, 0.14);
-  }
 
-  .destinos a {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.15rem 0;
-    color: #13203a;
-  }
 
-  .destinos strong {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: 'Sora', sans-serif;
-    font-size: 1.12rem;
-    letter-spacing: -0.03em;
-  }
 
-  .destinos strong :global(svg) {
-    color: #0834b7;
-    transition: transform 180ms ease;
-  }
 
-  .destinos a:hover strong {
-    color: #0834b7;
-  }
 
-  .destinos a:hover strong :global(svg) {
-    transform: translateX(3px);
-  }
 
-  .destinos span {
-    color: #3a4a63;
-    line-height: 1.6;
-  }
 
-  /* Otras formas */
-  .help-band {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) auto;
-    align-items: center;
-    gap: 1.5rem 2.5rem;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    border-radius: 1.75rem;
-    background: #e3edff;
-  }
 
-  .help-band h2 {
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-  }
 
-  .help-actions {
-    display: grid;
-    gap: 0.7rem;
-  }
 
   /* Pie */
   .footer {
@@ -695,20 +443,7 @@ const destinos = [
     text-decoration: underline;
   }
 
-  @media (max-width: 860px) {
-    .hero {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-photo img {
-      aspect-ratio: 16 / 9;
-    }
-
-    .help-band {
-      grid-template-columns: 1fr;
-    }
-  }
-
+  
   @media (max-width: 720px) {
     .tier {
       grid-template-columns: minmax(0, 1fr) auto;
@@ -731,14 +466,7 @@ const destinos = [
       grid-row: 1;
     }
 
-    .destinos {
-      grid-template-columns: 1fr;
-    }
 
-    .hero-actions a,
-    .help-actions a {
-      width: 100%;
-    }
   }
 
   @media (max-width: 480px) {
@@ -759,7 +487,6 @@ const destinos = [
       font-size: 0.9rem;
     }
 
-    .hero,
     .section,
     .footer {
       padding-inline: 1rem;
@@ -767,16 +494,11 @@ const destinos = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .topbar-cta,
-    .primary-action,
     .secondary-action,
-    .tier,
-    .destinos strong :global(svg) {
+    .tier {
       transition: none;
     }
 
-    .topbar-cta:hover,
-    .primary-action:hover,
     .secondary-action:hover,
     .tier:hover {
       transform: none;
