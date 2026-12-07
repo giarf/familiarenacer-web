@@ -175,12 +175,23 @@ const focosHero = [
           <video
             class="hero-panel-video"
             src="/assets/hero-landing.mp4"
+            poster="/assets/hero-landing-poster.jpg"
+            preload="metadata"
             autoplay
             muted
             loop
             playsinline
             aria-hidden="true"
           ></video>
+          <button
+            class="hero-video-toggle"
+            id="hero-video-toggle"
+            type="button"
+            aria-label="Pausar video"
+          >
+            <span class="hero-video-toggle-icon hero-video-toggle-icon--pause" aria-hidden="true"><LucideIcon name="Pause" size={18} /></span>
+            <span class="hero-video-toggle-icon hero-video-toggle-icon--play" aria-hidden="true"><LucideIcon name="Play" size={18} /></span>
+          </button>
         </div>
 
         <div class="hero-panel-copy">
@@ -351,22 +362,22 @@ const focosHero = [
 </main>
 
 <style>
-  .reveal-item {
+  :global(html.js) .reveal-item {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(12px);
     transition:
-      opacity 820ms ease,
-      transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 450ms ease,
+      transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
 
-  .reveal-item.is-visible {
+  :global(html.js) .reveal-item.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal-item {
+    :global(html.js) .reveal-item {
       opacity: 1;
       transform: none;
       transition: none;
@@ -466,7 +477,7 @@ const focosHero = [
   }
 
   .nav-links a {
-    color: #51627d;
+    color: #43536c;
     font-size: 0.94rem;
     font-weight: 700;
   }
@@ -674,7 +685,7 @@ const focosHero = [
   .footer-brand-block p,
   .footer-list a,
   .footer-list p {
-    color: #576983;
+    color: #3a4a63;
     line-height: 1.7;
   }
 
@@ -744,7 +755,7 @@ const focosHero = [
   .metric-card span {
     display: block;
     margin-top: 0.2rem;
-    color: #5a6d87;
+    color: #44546c;
     font-size: 0.77rem;
     line-height: 1.45;
   }
@@ -815,7 +826,7 @@ const focosHero = [
 
   .panel-kicker,
   .eyebrow {
-    color: #6d84b4;
+    color: #3e5694;
   }
 
   .hero-panel-copy h2 {
@@ -826,7 +837,7 @@ const focosHero = [
 
   .hero-panel-copy p {
     margin: 0.55rem 0 0;
-    color: #5b6c86;
+    color: #3a4a63;
     font-size: 0.95rem;
   }
 
@@ -862,7 +873,7 @@ const focosHero = [
 
   .hero-focus-card p {
     margin: 0.2rem 0 0;
-    color: #61728c;
+    color: #44546c;
     font-size: 0.79rem;
     line-height: 1.5;
   }
@@ -947,7 +958,7 @@ const focosHero = [
   }
 
   .eyebrow-light {
-    color: #4f69a1;
+    color: #3e5694;
   }
 
   .project-grid {
@@ -1074,12 +1085,12 @@ const focosHero = [
   }
 
   .project-card--planning .project-link-copy {
-    color: #c2410c;
+    color: #9a3412;
   }
 
   .status-pill--planning {
     background: rgba(220, 88, 0, 0.12);
-    color: #c2410c;
+    color: #9a3412;
   }
 
   .project-card--planning:hover {
@@ -1137,7 +1148,7 @@ const focosHero = [
     justify-content: space-between;
     gap: 1rem;
     padding-top: 2rem;
-    color: #6a7b93;
+    color: #4a5a72;
     font-size: 0.9rem;
   }
 
@@ -1380,6 +1391,96 @@ const focosHero = [
       grid-template-columns: 1fr;
     }
   }
+
+  /* ── Accesibilidad y robustez ── */
+  .mobile-menu {
+    visibility: hidden;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 320ms;
+  }
+
+  .mobile-menu.open {
+    visibility: visible;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .hero-video-toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(15, 27, 49, 0.72);
+    color: #ffffff;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background-color 180ms ease;
+  }
+
+  .hero-video-toggle:hover {
+    background: rgba(8, 52, 183, 0.9);
+  }
+
+  .hero-video-toggle:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #0834b7;
+  }
+
+  :global(html:not(.js)) .hero-video-toggle {
+    display: none;
+  }
+
+  .hero-video-toggle-icon {
+    display: inline-flex;
+  }
+
+  .hero-video-toggle-icon--play,
+  .hero-video-toggle.is-paused .hero-video-toggle-icon--pause {
+    display: none;
+  }
+
+  .hero-video-toggle.is-paused .hero-video-toggle-icon--play {
+    display: inline-flex;
+  }
+
+  .hamburger:focus-visible,
+  .mobile-link:focus-visible {
+    outline: 3px solid #0834b7;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card--planning {
+      animation: none;
+    }
+
+    .nav-cta:hover,
+    .nav-secondary:hover,
+    .primary-action:hover,
+    .secondary-action:hover,
+    .project-card-link:hover,
+    .project-card:hover .project-icon,
+    .scroll-top:hover {
+      transform: none;
+    }
+
+    .mobile-menu,
+    .mobile-menu.open,
+    .hamburger span {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
@@ -1387,10 +1488,21 @@ const focosHero = [
     const revealItems = Array.from(document.querySelectorAll('.reveal-item'));
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       revealItems.forEach((item) => item.classList.add('is-visible'));
       return;
     }
+
+    const revealAboveViewport = () => {
+      revealItems.forEach((item) => {
+        if (!item.classList.contains('is-visible') && item.getBoundingClientRect().top < window.innerHeight) {
+          item.classList.add('is-visible');
+        }
+      });
+    };
+
+    revealAboveViewport();
+    window.setTimeout(revealAboveViewport, 2500);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1543,21 +1655,66 @@ const focosHero = [
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileLinks = mobileMenu?.querySelectorAll('.mobile-link');
 
-  hamburger?.addEventListener('click', () => {
-    const open = hamburger.classList.toggle('open');
-    mobileMenu?.classList.toggle('open', open);
+  const setMenuOpen = (open, { returnFocus = false } = {}) => {
+    if (!hamburger || !mobileMenu) return;
+    hamburger.classList.toggle('open', open);
+    mobileMenu.classList.toggle('open', open);
     hamburger.setAttribute('aria-expanded', String(open));
-    mobileMenu?.setAttribute('aria-hidden', String(!open));
+    hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.toggleAttribute('inert', !open);
+    if (open) {
+      mobileLinks?.[0]?.focus();
+    } else if (returnFocus) {
+      hamburger.focus();
+    }
+  };
+
+  mobileMenu?.setAttribute('inert', '');
+
+  hamburger?.addEventListener('click', () => {
+    setMenuOpen(!hamburger.classList.contains('open'));
   });
 
   mobileLinks?.forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger?.classList.remove('open');
-      mobileMenu?.classList.remove('open');
-      hamburger?.setAttribute('aria-expanded', 'false');
-      mobileMenu?.setAttribute('aria-hidden', 'true');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
   });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && hamburger?.classList.contains('open')) {
+      setMenuOpen(false, { returnFocus: true });
+    }
+  });
+
+  // ── Video del hero ─────────────────────────────────────────────
+  const heroVideo = document.querySelector('.hero-panel-video');
+  const heroVideoToggle = document.getElementById('hero-video-toggle');
+
+  if (heroVideo instanceof HTMLVideoElement && heroVideoToggle) {
+    const syncVideoToggle = () => {
+      const paused = heroVideo.paused;
+      heroVideoToggle.classList.toggle('is-paused', paused);
+      heroVideoToggle.setAttribute('aria-label', paused ? 'Reproducir video' : 'Pausar video');
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.autoplay = false;
+      heroVideo.pause();
+    }
+
+    heroVideoToggle.addEventListener('click', () => {
+      if (heroVideo.paused) {
+        heroVideo.play().catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+    });
+
+    heroVideo.addEventListener('play', syncVideoToggle);
+    heroVideo.addEventListener('pause', syncVideoToggle);
+    syncVideoToggle();
+  }
 
   // ── Scroll to top ──────────────────────────────────────────────
   const scrollBtn = document.getElementById('scroll-top');
