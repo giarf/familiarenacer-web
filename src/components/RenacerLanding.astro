@@ -6,60 +6,17 @@ import logoRenacer from '../assets/logo-renacer-sin-fondo.png';
 
 const programas = await listPrograms();
 const proyectos = programas.filter((programa) => programa.tienePagina);
-const programasActivos = programas.filter((programa) => programa.estado === 'Activo').length;
-const programasAnuales = programas.filter(
-  (programa) => programa.estado === 'Anual' || programa.estado === 'Temporada'
-).length;
+const ACTIVOS_DESTACADOS = 4;
+const destacados = proyectos
+  .filter((programa) => programa.estado === 'Activo' && programa.imagenes.length > 0)
+  .slice(0, ACTIVOS_DESTACADOS);
+const destacadosSlugs = new Set(destacados.map((programa) => programa.slug));
+const restoProyectos = proyectos.filter((programa) => !destacadosSlugs.has(programa.slug));
 
 const heroMetrics = [
-  {
-    icono: 'HeartHandshake',
-    valor: `${programas.length}`,
-    etiqueta: 'programas articulados desde Renacer',
-  },
-  {
-    icono: 'Sprout',
-    valor: `${programasActivos}`,
-    etiqueta: 'iniciativas activas durante el año',
-  },
-  {
-    icono: 'CalendarDays',
-    valor: `${programasAnuales}`,
-    etiqueta: 'campañas estacionales y comunitarias',
-  },
-] as const;
-
-const pilares = [
-  {
-    icono: 'Sprout',
-    titulo: 'Sustentabilidad y territorio',
-    descripcion:
-      "Cultivo, educación ambiental y reciclaje práctico desde programas como Germinando Sueños y Sala JuegoTetra.",
-  },
-  {
-    icono: 'UtensilsCrossed',
-    titulo: 'Alimentación y apoyo diario',
-    descripcion:
-      'Comedor Solidario, Canasta Familiar y campañas especiales que alivian necesidades urgentes con continuidad.',
-  },
-  {
-    icono: 'HeartHandshake',
-    titulo: 'Cuidado con dignidad',
-    descripcion:
-      'Ropero, tardes recreativas, infancia y acompañamiento comunitario pensados para sostener a las familias con respeto.',
-  },
-  {
-    icono: 'Puzzle',
-    titulo: 'Infancia e inclusión',
-    descripcion:
-      'Espacios de juego, contención y proyectos de inclusión que abren oportunidades reales para niños, niñas y cuidadores.',
-  },
-] as const;
-
-const focosHero = [
-  { icono: 'CalendarDays', titulo: 'Desde 2002', texto: 'Más de veinte años de presencia territorial ininterrumpida en Quillota.' },
-  { icono: 'Sparkles', titulo: 'Dignidad', texto: 'Cada acción se realiza con respeto, calidad y excelencia, sin distinción.' },
-  { icono: 'Users', titulo: 'Voluntariado', texto: 'Pilares fundamentales: amor al prójimo, solidaridad y entrega comunitaria.' },
+  { valor: '2002', etiqueta: 'acompañando familias en Quillota desde el 2 de diciembre' },
+  { valor: '~60', etiqueta: 'almuerzos, tres veces por semana, en el Comedor Solidario' },
+  { valor: 'Hijo Ilustre', etiqueta: 'reconocimiento de la ciudad de Quillota en 2011' },
 ] as const;
 ---
 
@@ -133,17 +90,12 @@ const focosHero = [
     <div class="hero-flight hero-flight-c" aria-hidden="true"></div>
     <div class="hero-grid">
       <div class="hero-copy reveal-item">
-        <div class="hero-badge">
-          <LucideIcon name="MapPin" size={16} />
-          Quillota, Chile
-        </div>
-
         <h1>Acompañando familias de Quillota con acogida, dignidad y solidaridad.</h1>
 
         <p class="hero-lead">
-          Somos una organización sin fines de lucro fundada el 2 de diciembre de 2002. Inspirados
-          en principios cristianos y valores universales, desarrollamos programas permanentes y
-          campañas solidarias que apoyan a cientos de familias de la comuna.
+          Desde el 2 de diciembre de 2002 abrimos nuestras puertas a las familias de Quillota.
+          Con principios cristianos y valores universales, compartimos comida caliente, ropa,
+          juego y compañía, siempre con respeto.
         </p>
 
         <div class="hero-actions">
@@ -157,17 +109,14 @@ const focosHero = [
           </a>
         </div>
 
-        <div class="hero-metrics">
+        <dl class="hero-metrics hero-facts">
           {heroMetrics.map((metric) => (
-            <article class="metric-card">
-              <div class="metric-icon">
-                <LucideIcon name={metric.icono} size={18} />
-              </div>
-              <strong>{metric.valor}</strong>
-              <span>{metric.etiqueta}</span>
-            </article>
+            <div class="hero-fact">
+              <dt>{metric.valor}</dt>
+              <dd>{metric.etiqueta}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
 
       <aside class="hero-panel reveal-item">
@@ -184,99 +133,118 @@ const focosHero = [
         </div>
 
         <div class="hero-panel-copy">
-          <p class="panel-kicker">Centro de acogida para la familia</p>
-          <h2>Un lugar de encuentro para la familia con más de veinte años de trabajo comunitario.</h2>
+          <p class="panel-kicker">Centro de Acogida para la Familia</p>
+          <h2>Un lugar de encuentro para las familias de Quillota.</h2>
           <p>
-            Nuestra misión es desarrollar habilidades, generar reflexión y crecimiento integral:
-            espiritual, físico y social, junto a las familias, con el voluntariado y la solidaridad
-            como pilares fundamentales.
+            Buscamos el crecimiento integral de cada familia, en lo espiritual, físico y social,
+            con el voluntariado y la solidaridad como pilares.
           </p>
-        </div>
-
-        <div class="hero-focus-grid">
-          {focosHero.map((foco) => (
-            <article class="hero-focus-card">
-              <div class="focus-icon">
-                <LucideIcon name={foco.icono} size={18} />
-              </div>
-              <div>
-                <h3>{foco.titulo}</h3>
-                <p>{foco.texto}</p>
-              </div>
-            </article>
-          ))}
         </div>
       </aside>
     </div>
   </section>
 
-  <section class="section reveal" id="pilares">
-    <div class="section-heading reveal-item">
-      <p class="eyebrow">Áreas de acción</p>
-      <h2>Programas distintos, una misma lógica: acompañar con estructura y dignidad.</h2>
-      <p>
-        Renacer no opera como una sola iniciativa. Funciona como una red de programas complementarios
-        que responden a necesidades cotidianas del territorio.
-      </p>
-    </div>
-
-    <div class="cards-grid">
-      {pilares.map((pilar) => (
-        <article class="info-card reveal-item">
-          <div class="icon-chip">
-            <LucideIcon name={pilar.icono} size={22} />
-          </div>
-          <h3>{pilar.titulo}</h3>
-          <p>{pilar.descripcion}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
   <section class="section projects-section reveal" id="proyectos">
     <div class="section-heading section-heading-dark reveal-item">
-      <p class="eyebrow eyebrow-light">Programas</p>
-      <h2>Iniciativas activas, campañas anuales y proyectos en movimiento.</h2>
-      <p>
-        Cada programa representa un compromiso concreto con la comunidad. Explóralos para
-        conocer cómo Renacer actúa y cómo puedes ser parte.
-      </p>
+      <h2>Lo que hacemos cada semana en Quillota</h2>
+      <p>Programas que sostenemos con voluntarios y donaciones, todos abiertos a que te sumes.</p>
     </div>
 
-    <div class="project-grid">
-      {proyectos.map((proyecto) => {
-        const isPlanning = proyecto.estado === 'En planificación';
-        const cardClass = `project-card reveal-item${isPlanning ? ' project-card--planning' : ''}`;
-        const pillClass = `status-pill${isPlanning ? ' status-pill--planning' : ''}`;
-        return proyecto.href ? (
-          <a class={`${cardClass} project-card-link`} href={proyecto.href}>
-            <div class="project-card-head">
-              <div class="project-icon">
-                <LucideIcon name={proyecto.icono ?? 'HeartHandshake'} size={20} />
+    {destacados.length > 0 && (
+      <div class="program-featured">
+        {destacados.map((proyecto) => {
+          const foto = proyecto.imagenes[0];
+          return (
+            <a class="program-feature reveal-item" href={proyecto.href}>
+              <img
+                class="program-feature-photo"
+                src={foto.src}
+                width={foto.width}
+                height={foto.height}
+                alt={`Foto del programa ${proyecto.nombreNormalizado}`}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="program-feature-body">
+                <span class="status-pill">{proyecto.estado}</span>
+                <h3>{proyecto.nombreNormalizado}</h3>
+                <p>{proyecto.detalle}</p>
+                <span class="project-link-copy">
+                  Ver programa
+                  <LucideIcon name="ArrowRight" size={16} />
+                </span>
               </div>
+            </a>
+          );
+        })}
+      </div>
+    )}
+
+    <div class="project-grid">
+      {restoProyectos.map((proyecto) => {
+        const isPlanning = proyecto.estado === 'En planificación';
+        const foto = proyecto.imagenes[0];
+        const cardClass = `project-card reveal-item${isPlanning ? ' project-card--planning' : ''}${foto ? ' project-card--photo' : ''}`;
+        const pillClass = `status-pill${isPlanning ? ' status-pill--planning' : ''}`;
+        const media = foto ? (
+          <img
+            class="project-card-photo"
+            src={foto.src}
+            width={foto.width}
+            height={foto.height}
+            alt={`Foto del programa ${proyecto.nombreNormalizado}`}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : null;
+        const body = (
+          <div class="project-card-body">
+            <div class="project-card-head">
+              {!foto && (
+                <div class="project-icon">
+                  <LucideIcon name={proyecto.icono ?? 'HeartHandshake'} size={20} />
+                </div>
+              )}
               <span class={pillClass}>{proyecto.estado}</span>
             </div>
             <h3>{proyecto.nombreNormalizado}</h3>
             <p>{proyecto.detalle}</p>
-            <span class="project-link-copy">
-              Ver programa
-              <LucideIcon name="ArrowRight" size={16} />
-            </span>
+            {proyecto.href && (
+              <span class="project-link-copy">
+                Ver programa
+                <LucideIcon name="ArrowRight" size={16} />
+              </span>
+            )}
+          </div>
+        );
+        return proyecto.href ? (
+          <a class={`${cardClass} project-card-link`} href={proyecto.href}>
+            {media}
+            {body}
           </a>
         ) : (
           <article class={cardClass}>
-            <div class="project-card-head">
-              <div class="project-icon">
-                <LucideIcon name={proyecto.icono ?? 'HeartHandshake'} size={20} />
-              </div>
-              <span class={pillClass}>{proyecto.estado}</span>
-            </div>
-            <h3>{proyecto.nombreNormalizado}</h3>
-            <p>{proyecto.detalle}</p>
+            {media}
+            {body}
           </article>
         );
       })}
     </div>
+
+    <a class="history-band reveal-item" href="/historia/">
+      <span class="history-band-photos" aria-hidden="true">
+        <img src="/uploads/historia/era1-01.jpg" width="1032" height="774" alt="" loading="lazy" decoding="async" />
+        <img src="/uploads/historia/era2-01.jpg" width="1080" height="562" alt="" loading="lazy" decoding="async" />
+        <img src="/uploads/historia/era3-01.jpg" width="1032" height="774" alt="" loading="lazy" decoding="async" />
+      </span>
+      <span class="history-band-copy">
+        <strong>Más de 20 años en Quillota</strong>
+        <span>
+          Conoce nuestra historia
+          <LucideIcon name="ArrowRight" size={16} />
+        </span>
+      </span>
+    </a>
   </section>
 
   <footer class="footer reveal" id="contacto">
@@ -639,15 +607,6 @@ const focosHero = [
     text-transform: uppercase;
   }
 
-  .hero-badge {
-    padding: 0.72rem 1rem;
-    border-radius: 999px;
-    border: 1px solid rgba(8, 52, 183, 0.18);
-    background: rgba(255, 255, 255, 0.84);
-    color: #0a36b3;
-    box-shadow: 0 12px 24px rgba(11, 62, 190, 0.08);
-  }
-
   h1,
   h2,
   h3 {
@@ -658,10 +617,10 @@ const focosHero = [
   }
 
   .hero h1 {
-    margin-top: 1rem;
-    max-width: 10.5ch;
-    font-size: clamp(2.45rem, 5.3vw, 4.1rem);
-    line-height: 0.99;
+    margin-top: 0;
+    max-width: 17ch;
+    font-size: clamp(2.2rem, 4.2vw, 3.45rem);
+    line-height: 1.04;
     color: #10214b;
     text-shadow: 0 8px 30px rgba(37, 83, 196, 0.08);
   }
@@ -830,43 +789,6 @@ const focosHero = [
     font-size: 0.95rem;
   }
 
-  .hero-focus-grid {
-    display: grid;
-    gap: 0.6rem;
-    margin-top: 0.95rem;
-  }
-
-  .hero-focus-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.7rem;
-    align-items: start;
-    padding: 0.75rem 0.85rem;
-    border-radius: 1rem;
-    background: rgba(245, 248, 255, 0.92);
-    border: 1px solid rgba(17, 29, 52, 0.06);
-  }
-
-  .focus-icon {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 0.8rem;
-    background: rgba(91, 135, 255, 0.12);
-    color: #0a36b3;
-  }
-
-  .hero-focus-card h3 {
-    font-size: 0.92rem;
-    color: #13203a;
-  }
-
-  .hero-focus-card p {
-    margin: 0.2rem 0 0;
-    color: #61728c;
-    font-size: 0.79rem;
-    line-height: 1.5;
-  }
-
   .section,
   .footer,
   .subfooter {
@@ -896,23 +818,6 @@ const focosHero = [
   .footer-brand-block p {
     margin-top: 0.8rem;
     font-size: 1rem;
-  }
-
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .info-card {
-    padding: 1.35rem;
-    border-radius: 1.5rem;
-  }
-
-  .icon-chip {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 1rem;
   }
 
   .info-card h3,
@@ -1328,7 +1233,7 @@ const focosHero = [
     }
 
     .hero h1 {
-      max-width: 11.5ch;
+      max-width: 18ch;
     }
 
     .hero-panel-top {
@@ -1361,7 +1266,7 @@ const focosHero = [
     }
 
     .hero h1 {
-      font-size: clamp(2.15rem, 10vw, 3.2rem);
+      font-size: clamp(1.9rem, 8.4vw, 2.6rem);
     }
 
     .hero-panel,
@@ -1378,6 +1283,313 @@ const focosHero = [
 
     .project-grid {
       grid-template-columns: 1fr;
+    }
+  }
+  /* ── Portada: hero, cifras y programas ── */
+  .hero-metrics.hero-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 1.6rem 0 0;
+    gap: 0;
+    border-top: 1px solid rgba(18, 63, 184, 0.16);
+  }
+
+  .hero-fact {
+    padding: 0.9rem 1rem 0 0;
+  }
+
+  .hero-fact + .hero-fact {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(18, 63, 184, 0.16);
+  }
+
+  .hero-fact dt {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: #0f1b31;
+  }
+
+  .hero-fact dd {
+    margin: 0.3rem 0 0;
+    color: #3f4f68;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .hero-panel-copy {
+    padding: 0 0.35rem 0.35rem;
+  }
+
+  .hero-panel-copy .panel-kicker {
+    margin: 0;
+    color: #2f4a86;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-panel-copy p:not(.panel-kicker) {
+    color: #3f4f68;
+  }
+
+  .projects-section .section-heading p {
+    color: #3f4f68;
+  }
+
+  .program-featured {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    width: min(100%, 1180px);
+    margin: 1.2rem auto 0;
+    padding: 0 1.5rem;
+  }
+
+  .program-feature {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.35rem;
+    background: #ffffff;
+    border: 1px solid rgba(18, 63, 184, 0.12);
+    box-shadow: 0 14px 34px rgba(17, 49, 125, 0.08);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .program-feature:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 42px rgba(14, 58, 173, 0.14);
+  }
+
+  .program-feature-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #dfe8f8;
+  }
+
+  .program-feature-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .program-feature h3 {
+    margin-top: 0.6rem;
+    font-size: 1.15rem;
+    color: #122756;
+  }
+
+  .program-feature p {
+    margin: 0.45rem 0 0;
+    color: #3f4f68;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .program-feature .project-link-copy {
+    margin-top: auto;
+    padding-top: 0.8rem;
+  }
+
+  .project-grid {
+    margin-top: 1rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .project-card p {
+    color: #3f4f68;
+  }
+
+  .project-card--planning p {
+    color: #5c3a1e;
+  }
+
+  .project-card--photo {
+    padding: 0;
+  }
+
+  .project-card-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #dfe8f8;
+  }
+
+  .project-card--photo .project-card-body {
+    padding: 0.85rem 1rem 0.95rem;
+  }
+
+  .project-card--photo h3 {
+    margin-top: 0.55rem;
+  }
+
+  .project-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .project-card-body .project-link-copy {
+    margin-top: auto;
+    padding-top: 0.8rem;
+  }
+
+  .project-card .status-pill--planning {
+    color: #9a3412;
+  }
+
+  .history-band {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    width: min(100% - 3rem, 1132px);
+    margin: 1.6rem auto 0;
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    border-radius: 1.35rem;
+    background: #0f2a6e;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .history-band:hover {
+    background: #0834b7;
+  }
+
+  .history-band-photos {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .history-band-photos img {
+    width: 5.5rem;
+    height: 4rem;
+    object-fit: cover;
+    border-radius: 0.8rem;
+  }
+
+  .history-band-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    flex: 1;
+  }
+
+  .history-band-copy strong {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: -0.03em;
+  }
+
+  .history-band-copy > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #ffd38a;
+  }
+
+  @media (max-width: 1180px) {
+    .program-featured {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 960px) {
+    .program-featured {
+      padding: 0 1rem;
+    }
+
+    .history-band {
+      width: calc(100% - 2rem);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero-lead {
+      margin-top: 0.75rem;
+    }
+
+    .hero-fact {
+      padding-right: 0.6rem;
+    }
+
+    .hero-fact + .hero-fact {
+      padding-left: 0.6rem;
+    }
+
+    .hero-fact dt {
+      font-size: 1.1rem;
+    }
+
+    .hero-fact dd {
+      font-size: 0.72rem;
+    }
+
+    .program-featured {
+      grid-template-columns: 1fr;
+    }
+
+    .program-feature-photo {
+      aspect-ratio: 16 / 10;
+    }
+
+    .project-card--photo {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .project-card-photo {
+      flex-shrink: 0;
+      width: 6.5rem;
+      aspect-ratio: auto;
+      height: auto;
+      min-height: 100%;
+    }
+
+    .project-card--photo .project-card-body {
+      min-width: 0;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .history-band {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.75rem;
+    }
+
+    .history-band-photos img {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      height: 4.5rem;
+    }
+
+    .history-band-copy {
+      padding: 0 0.25rem 0.25rem;
     }
   }
 </style>
