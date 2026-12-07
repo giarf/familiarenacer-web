@@ -1,5 +1,9 @@
 ---
 import { Image } from 'astro:assets';
+import { existsSync } from 'node:fs';
+import { join, posix } from 'node:path';
+import LucideIcon from './LucideIcon.astro';
+import logoRenacer from '../assets/logo-renacer-sin-fondo.png';
 
 interface Stat {
   valor: string;
@@ -13,664 +17,1443 @@ interface ProgramImage {
 }
 
 interface Props {
-  backHref?: string;
   kicker: string;
   title: string;
   lead: string;
   paragraphs: string[];
   stats: Stat[];
   supportText: string;
+  estado?: string;
   images?: ProgramImage[];
   videoHero?: string;
   panoramaHero?: string;
 }
 
 const {
-  backHref = '/',
   kicker,
   title,
   lead,
   paragraphs,
   stats,
   supportText,
+  estado = '',
   images = [],
   videoHero = '',
   panoramaHero = '',
 } = Astro.props;
 
+const nombre = kicker;
+const whatsappNumero = '56976233481';
+const waHref = (texto: string) => `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(texto)}`;
+const whatsappVoluntariadoHref = waHref('Hola Renacer, me gustaría ser voluntario/a. ¿Cómo puedo participar?');
+const whatsappContactoHref = waHref('Hola Renacer, quiero hacer una consulta.');
+
+const isPlanning = estado === 'En planificación';
+const whatsappProyectoHref = waHref(`Hola Renacer, quiero apoyar el proyecto ${nombre}. ¿Cómo puedo colaborar?`);
+
+const posterFor = (src: string) => {
+  if (!src) return '';
+  const poster = posix.join(posix.dirname(src), 'poster.jpg');
+  return existsSync(join(process.cwd(), 'public', poster.replace(/^\/+/, ''))) ? poster : '';
+};
+
 const hasPanorama = panoramaHero.length > 0;
 const hasVideo = !hasPanorama && videoHero.length > 0;
-const hasImages = !hasPanorama && !hasVideo && images.length > 0;
-const hasMedia = hasPanorama || hasVideo || hasImages;
+const hasImageHero = !hasPanorama && !hasVideo && images.length > 0;
+const hasMedia = hasPanorama || hasVideo || hasImageHero;
 const heroImage = images[0];
-const galleryImages = hasVideo ? images : images.slice(1);
+const galleryImages = hasImageHero ? images.slice(1) : images;
+const videoPoster = hasVideo ? posterFor(videoHero) : '';
+const panoramaPoster = hasPanorama ? posterFor(panoramaHero) : '';
+
+const GALLERY_VISIBLE = 8;
+const galleryTotal = galleryImages.length;
+const galleryLayout = galleryTotal >= 5 ? 'mosaic' : galleryTotal >= 2 ? 'row' : 'single';
+
+const formatValor = (valor: string) =>
+  valor.trim().replace(/^([+\-]?)(\d{5,})(.*)$/, (_, signo: string, num: string, resto: string) =>
+    `${signo}${num.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}${resto}`
+  );
+
+const statusLabel: Record<string, string> = {
+  Activo: 'Programa activo',
+  Temporada: 'Programa de temporada',
+  Anual: 'Se realiza cada año',
+  Vacaciones: 'Programa de vacaciones',
+  'En planificación': 'En planificación: aún no comienza',
+};
+const statusText = statusLabel[estado] ?? estado;
+
+const cierreTitulo = isPlanning
+  ? 'Este proyecto todavía no existe. Con tu ayuda, puede hacerse realidad.'
+  : 'Tu aporte hace que este programa siga llegando a las familias.';
 ---
 
-<main class="program-page">
+<div class="program-shell">
+  <header class="topbar">
+    <a href="/" class="brand">
+      <Image
+        class="brand-mark"
+        src={logoRenacer}
+        alt=""
+        widths={[64, 96]}
+        sizes="44px"
+        loading="eager"
+      />
+      <span class="brand-copy">Renacer</span>
+    </a>
 
-  <!-- ── Hero ───────────────────────────────────────── -->
-  <section class={`program-hero ${hasMedia ? 'has-image' : ''}`}>
-    <div class="hero-backdrop"></div>
-    <div class="hero-inner">
-      <div class="hero-text">
-        <a href={backHref} class="back-link">← Volver a Renacer</a>
-        <p class="kicker">{kicker}</p>
-        <h1 class="hero-title">{title}</h1>
-        <p class="hero-lead">{lead}</p>
-      </div>
-      {hasPanorama && (
-        <div class="hero-visual hero-visual--pano">
-          <div class="pano-container" id={`pano-${kicker.replace(/\s+/g, '-')}`} data-pano-src={panoramaHero}></div>
-          <div class="pano-hint" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3"/></svg>
-            Arrastra para explorar
+    <nav class="nav-links" aria-label="Principal">
+      <a href="/historia/">Historia</a>
+      <a href="/#proyectos">Programas</a>
+      <a href="/#donar">Donar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-secondary" href={whatsappVoluntariadoHref} target="_blank" rel="noopener noreferrer">
+        <LucideIcon name="MessageCircle" size={18} />
+        Ser voluntario
+      </a>
+      <a class="nav-cta" href="/#donar">
+        <LucideIcon name="HeartHandshake" size={18} />
+        <span class="nav-cta-long">Donar a Renacer</span>
+        <span class="nav-cta-short">Donar</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="program-page">
+    <section class={`program-hero${hasMedia ? ' has-media' : ''}`} aria-labelledby="programa-titulo">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <nav class="crumbs" aria-label="Ruta de navegación">
+            <a href="/#proyectos">
+              <LucideIcon name="ArrowLeft" size={16} />
+              Programas
+            </a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{nombre}</span>
+          </nav>
+
+          <h1 id="programa-titulo">{title}</h1>
+          {lead && <p class="hero-lead">{lead}</p>}
+
+          {statusText && (
+            <p class={`program-status${isPlanning ? ' program-status--planning' : ''}`}>
+              <span class="status-dot" aria-hidden="true"></span>
+              {statusText}
+            </p>
+          )}
+
+          <div class="hero-actions">
+            <a class="primary-action" href="/#donar">
+              <LucideIcon name="HeartHandshake" size={18} />
+              {isPlanning ? 'Ayudar a hacerlo realidad' : 'Apoyar este programa'}
+            </a>
+            <a
+              class="secondary-action"
+              href={isPlanning ? whatsappProyectoHref : whatsappVoluntariadoHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <LucideIcon name="MessageCircle" size={18} />
+              {isPlanning ? 'Quiero colaborar' : 'Ser voluntario'}
+            </a>
           </div>
         </div>
-      )}
-      {hasVideo && (
-        <div class="hero-visual hero-visual--video">
-          <video
-            src={videoHero}
-            autoplay
-            muted
-            loop
-            playsinline
-            aria-label={`Video del programa ${kicker}`}
-          />
-        </div>
-      )}
-      {hasImages && heroImage && (
-        <div class="hero-visual">
-          <Image
-            src={heroImage.src}
-            alt={`Foto del programa ${kicker}`}
-            width={heroImage.width}
-            height={heroImage.height}
-            widths={[720, 1080]}
-            sizes="(max-width: 960px) 100vw, 46vw"
-            priority={true}
-          />
-        </div>
-      )}
-    </div>
-  </section>
 
-  <!-- ── Contenido + Stats ──────────────────────────── -->
-  <section class="content-section">
-    <div class="content-inner">
-      <div class="text-col">
-        {paragraphs.map((p) => (
-          <p data-reveal>{p}</p>
-        ))}
-      </div>
-      <aside class="stats-col">
-        <div class="stats-grid">
-          {stats.map((stat) => (
-            <article class="stat-card" data-reveal>
-              <strong class="stat-valor" data-valor={stat.valor}>{stat.valor}</strong>
-              <span class="stat-label">{stat.etiqueta}</span>
-            </article>
-          ))}
-        </div>
-      </aside>
-    </div>
-  </section>
+        {hasVideo && (
+          <div class="hero-media hero-media--video">
+            <video
+              class="hero-video"
+              src={videoHero}
+              poster={videoPoster || undefined}
+              preload="metadata"
+              muted
+              loop
+              playsinline
+              controls
+              aria-label={`Video del programa ${nombre}`}
+            ></video>
+            <button class="video-toggle" type="button" aria-label="Reproducir video" hidden>
+              <span class="video-toggle-icon video-toggle-icon--pause" aria-hidden="true"><LucideIcon name="Pause" size={18} /></span>
+              <span class="video-toggle-icon video-toggle-icon--play" aria-hidden="true"><LucideIcon name="Play" size={18} /></span>
+            </button>
+          </div>
+        )}
 
-  <!-- ── Galería (si hay imágenes secundarias) ─────── -->
-  {galleryImages.length > 0 && (
-    <section class="gallery-section">
-      <div class="gallery-inner">
-        {galleryImages.map((img, i) => (
-          <div class="gallery-item" data-reveal>
+        {hasPanorama && (
+          <div class="hero-media hero-media--pano">
+            <div
+              class="pano-container"
+              id="pano-viewer"
+              data-pano-src={panoramaHero}
+              role="img"
+              aria-label={`Vista en 360° del lugar del proyecto ${nombre}`}
+              style={panoramaPoster ? `background-image: url('${panoramaPoster}')` : undefined}
+            ></div>
+            <p class="pano-hint">
+              <LucideIcon name="Move" size={16} />
+              Vista 360°: arrastra para recorrer
+            </p>
+          </div>
+        )}
+
+        {hasImageHero && heroImage && (
+          <div class="hero-media">
             <Image
-              src={img.src}
-              alt={`Foto del programa ${kicker} ${i + 2}`}
-              width={img.width}
-              height={img.height}
-              widths={[520, 800]}
-              sizes="(max-width: 960px) 100vw, 48vw"
+              src={heroImage.src}
+              alt={`Foto del programa ${nombre}`}
+              width={heroImage.width}
+              height={heroImage.height}
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 960px) 100vw, 46vw"
+              loading="eager"
+              fetchpriority="high"
             />
           </div>
-        ))}
+        )}
       </div>
     </section>
-  )}
 
-  <!-- ── Apoyo ──────────────────────────────────────── -->
-  <section class="support-section" data-reveal>
-    <div class="support-card">
-      <div class="support-text-col">
-        <p class="support-kicker">Apoyo y comunidad</p>
-        <p class="support-text">{supportText}</p>
-        <div class="support-actions">
-          <a class="btn-primary" href="/colaboradormensual/">Colaborar mensualmente</a>
-          <a class="btn-secondary" href="mailto:contacto@familiarenacer.cl">Contactar a Renacer</a>
+    {(stats.length > 0 || paragraphs.length > 0) && (
+      <section class="about" aria-labelledby="sobre-titulo">
+        <h2 id="sobre-titulo" class="section-title">Sobre {nombre}</h2>
+        <div class="about-grid">
+          {stats.length > 0 && (
+            <dl class="facts">
+              {stats.map((stat) => (
+                <div class="fact">
+                  <dt>{formatValor(stat.valor)}</dt>
+                  <dd>{stat.etiqueta}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {paragraphs.length > 0 && (
+            <div class="prose">
+              {paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+          )}
         </div>
+      </section>
+    )}
+
+    {galleryTotal > 0 && (
+      <section class="gallery" aria-labelledby="galeria-titulo">
+        <div class="gallery-head">
+          <h2 id="galeria-titulo" class="section-title">En imágenes</h2>
+          {galleryTotal > 1 && <p>{galleryTotal} fotos del día a día del programa.</p>}
+        </div>
+        <ul class={`gallery-grid gallery-grid--${galleryLayout}`} id="galeria-fotos">
+          {galleryImages.map((img, i) => (
+            <li class={`gallery-item${i >= GALLERY_VISIBLE ? ' is-extra' : ''}${i === galleryTotal - 1 && galleryTotal % 2 === 1 ? ' is-last-odd' : ''}`}>
+              <a
+                class="gallery-link"
+                href={img.src}
+                data-index={i}
+                data-full={img.src}
+                aria-label={`Ampliar foto ${i + 1} de ${galleryTotal}`}
+              >
+                <Image
+                  src={img.src}
+                  alt={`${nombre}: foto ${i + 1} de ${galleryTotal}`}
+                  width={img.width}
+                  height={img.height}
+                  widths={[400, 720, 1080]}
+                  sizes={galleryLayout === 'single' ? '(max-width: 960px) 100vw, 900px' : '(max-width: 720px) 50vw, 30vw'}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+        {galleryTotal > GALLERY_VISIBLE && (
+          <button class="gallery-more" type="button" aria-controls="galeria-fotos" aria-expanded="false" hidden>
+            <LucideIcon name="Images" size={18} />
+            Ver las {galleryTotal} fotos
+          </button>
+        )}
+      </section>
+    )}
+
+    <section class={`closing${isPlanning ? ' closing--planning' : ''}`} aria-labelledby="cierre-titulo">
+      <div class="closing-copy">
+        <h2 id="cierre-titulo">{cierreTitulo}</h2>
+        {supportText && <p>{supportText}</p>}
       </div>
-      <div class="support-deco" aria-hidden="true">
-        <div class="deco-ring deco-ring-1"></div>
-        <div class="deco-ring deco-ring-2"></div>
-        <span class="deco-icon">🤝</span>
+      <div class="closing-actions">
+        <a class="closing-button closing-button--primary" href="/#donar">
+          <LucideIcon name="HeartHandshake" size={18} />
+          {isPlanning ? 'Ayudar a hacerlo realidad' : 'Apoyar este programa'}
+        </a>
+        <a class="closing-button" href="/colaboradormensual/">
+          <LucideIcon name="Repeat" size={18} />
+          Colaborar mensualmente
+        </a>
+        <a
+          class="closing-button"
+          href={isPlanning ? whatsappProyectoHref : whatsappVoluntariadoHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <LucideIcon name="MessageCircle" size={18} />
+          {isPlanning ? 'Escribir por WhatsApp' : 'Ser voluntario por WhatsApp'}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="footer-main">
+      <div class="footer-intro">
+        <h2>Conversemos. Estamos en Alfaro 1000, Quillota.</h2>
+        <p>
+          Escríbenos si quieres ser voluntario/a, apoyar a las familias, coordinar una donación o
+          visitarnos. Te responderemos con gusto.
+        </p>
+      </div>
+      <ul class="footer-list">
+        <li>
+          <a href={whatsappContactoHref} target="_blank" rel="noopener noreferrer">
+            <LucideIcon name="MessageCircle" size={18} />
+            WhatsApp +56 9 7623 3481
+          </a>
+        </li>
+        <li>
+          <a href="tel:+56976233481">
+            <LucideIcon name="Phone" size={18} />
+            Llamar al +56 9 7623 3481
+          </a>
+        </li>
+        <li>
+          <a href="mailto:contacto@familiarenacer.cl">
+            <LucideIcon name="Mail" size={18} />
+            contacto@familiarenacer.cl
+          </a>
+        </li>
+        <li>
+          <span>
+            <LucideIcon name="MapPin" size={18} />
+            Alfaro 1000, Quillota, Valparaíso
+          </span>
+        </li>
+      </ul>
+    </div>
+    <div class="subfooter">
+      <p>© 2026 Centro Renacer. Todos los derechos reservados.</p>
+      <div class="subfooter-links">
+        <a href="https://www.instagram.com/familia.renacer/" rel="noopener noreferrer" target="_blank">Instagram</a>
+        <a
+          href="https://www.facebook.com/p/Centro-de-Acogida-para-la-Familia-Renacer-100070071410421/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Facebook
+        </a>
+        <a href="/colaboradormensual/">Colaborador mensual</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-</main>
+  {galleryTotal > 0 && (
+    <dialog class="lightbox" aria-label={`Fotos de ${nombre}`}>
+      <div class="lightbox-frame">
+        <img class="lightbox-img" alt="" />
+        <p class="lightbox-count" aria-live="polite"></p>
+      </div>
+      <button class="lightbox-btn lightbox-close" type="button" aria-label="Cerrar">
+        <LucideIcon name="X" size={22} />
+      </button>
+      {galleryTotal > 1 && (
+        <>
+          <button class="lightbox-btn lightbox-prev" type="button" aria-label="Foto anterior">
+            <LucideIcon name="ChevronLeft" size={24} />
+          </button>
+          <button class="lightbox-btn lightbox-next" type="button" aria-label="Foto siguiente">
+            <LucideIcon name="ChevronRight" size={24} />
+          </button>
+        </>
+      )}
+    </dialog>
+  )}
+</div>
 
 <style>
-  /* ── Base ─────────────────────────────────────────── */
-  .program-page {
-    width: 100%;
-    overflow-x: hidden;
+  .program-shell {
+    width: min(100%, 1480px);
+    margin: 0 auto;
+    background:
+      radial-gradient(circle at top left, rgba(18, 74, 214, 0.12), transparent 22%),
+      linear-gradient(180deg, #edf4ff 0%, #f5f9ff 30%, #eef4ff 100%);
+    overflow-x: clip;
   }
 
-  /* ── Reveal ──────────────────────────────────────── */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(22px);
+  h1,
+  h2 {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.04em;
+    color: #13203a;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  .pano-container:focus-visible {
+    outline: 3px solid #0834b7;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #c9d8ff;
+    color: #10214b;
+  }
+
+  /* ── Barra superior ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.85rem 2rem;
+    background: rgba(245, 249, 255, 0.9);
+    border-bottom: 1px solid rgba(18, 63, 184, 0.12);
+    backdrop-filter: blur(20px);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    color: #0f1b31;
+  }
+
+  .brand-mark {
+    width: 2.6rem;
+    height: 2.6rem;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(17, 50, 164, 0.24));
+  }
+
+  .brand-copy {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #30435f;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+
+  .nav-links a:hover {
+    color: #0834b7;
+  }
+
+  .nav-actions,
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav-cta,
+  .nav-secondary,
+  .primary-action,
+  .secondary-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    border-radius: 999px;
+    font-weight: 800;
     transition:
-      opacity 600ms ease,
-      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  [data-reveal].visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] { opacity: 1; transform: none; transition: none; }
+      transform 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
   }
 
-  /* ── Hero ─────────────────────────────────────────── */
+  .nav-cta,
+  .primary-action {
+    background: linear-gradient(180deg, #1c4fe0 0%, #0834b7 100%);
+    color: #ffffff;
+    box-shadow: 0 14px 28px rgba(8, 52, 183, 0.24);
+  }
+
+  .nav-secondary,
+  .secondary-action {
+    border: 1px solid rgba(8, 52, 183, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+    color: #16305a;
+  }
+
+  .nav-cta,
+  .nav-secondary {
+    padding: 0.75rem 1.15rem;
+    font-size: 0.88rem;
+  }
+
+  .primary-action,
+  .secondary-action {
+    padding: 0.9rem 1.3rem;
+    font-size: 0.95rem;
+  }
+
+  .nav-cta:hover,
+  .nav-secondary:hover,
+  .primary-action:hover,
+  .secondary-action:hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-cta-short {
+    display: none;
+  }
+
+  /* ── Hero ── */
   .program-hero {
     position: relative;
-    padding: clamp(2rem, 4svh, 3.5rem) 1.5rem clamp(2.5rem, 5svh, 4rem);
-  }
-
-  .hero-backdrop {
-    position: absolute;
-    inset: 0;
+    padding: clamp(1.75rem, 4svh, 3rem) 1.5rem clamp(2.5rem, 5svh, 3.5rem);
     background:
-      radial-gradient(ellipse 70% 60% at 15% 20%, rgba(8, 52, 183, 0.15), transparent),
-      radial-gradient(ellipse 50% 70% at 85% 80%, rgba(73, 121, 255, 0.1), transparent),
-      linear-gradient(160deg, #edf2ff 0%, #f0f5ff 40%, #e8f0fe 100%);
-    border-bottom-left-radius: 1.5rem;
-    border-bottom-right-radius: 1.5rem;
+      radial-gradient(circle at 12% 14%, rgba(27, 83, 224, 0.22), transparent 30%),
+      radial-gradient(circle at 86% 20%, rgba(62, 120, 255, 0.16), transparent 28%),
+      linear-gradient(140deg, #dce9ff 0%, #eef5ff 34%, #e0ebff 70%, #d4e2ff 100%);
+    border-bottom-left-radius: 2rem;
+    border-bottom-right-radius: 2rem;
   }
 
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 1120px);
+  .hero-grid {
+    width: min(100%, 1160px);
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     align-items: center;
   }
 
-  .has-image .hero-inner {
-    grid-template-columns: 0.95fr 1.05fr;
+  .has-media .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
   }
 
-  .hero-text {
-    max-width: 600px;
-  }
-
-  .back-link {
-    display: inline-flex;
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
     margin-bottom: 1rem;
-    color: #52637a;
-    font-size: 0.85rem;
+    color: #30435f;
+    font-size: 0.92rem;
     font-weight: 700;
-    text-decoration: none;
-    transition: color 150ms;
   }
-  .back-link:hover { color: var(--brand); }
 
-  .kicker {
+  .crumbs a {
     display: inline-flex;
     align-items: center;
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-    background: rgba(8, 52, 183, 0.1);
-    color: var(--brand);
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
+    gap: 0.35rem;
+    min-height: 44px;
+    color: #0834b7;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
   }
 
-  .hero-title {
-    font-family: 'Sora', sans-serif;
-    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    color: #1b2740;
-    margin: 0 0 1rem;
+  .crumbs a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .program-hero h1 {
     max-width: 20ch;
+    font-size: clamp(2rem, 4.2vw, 3.3rem);
+    line-height: 1.06;
+    color: #10214b;
   }
 
   .hero-lead {
-    font-size: clamp(0.97rem, 1.4vw, 1.1rem);
-    color: #4a5c73;
+    max-width: 36rem;
+    margin: 1rem 0 0;
+    color: #3a4a63;
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
     line-height: 1.7;
-    max-width: 52ch;
-    margin: 0;
   }
 
-  .hero-visual {
-    border-radius: 1.25rem;
+  .program-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.25rem 0 0;
+    color: #0a2f9e;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .status-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #0834b7;
+    box-shadow: 0 0 0 4px rgba(8, 52, 183, 0.16);
+  }
+
+  .program-status--planning {
+    color: #9a3412;
+  }
+
+  .program-status--planning .status-dot {
+    background: #c2410c;
+    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.18);
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+
+  .hero-media {
+    position: relative;
     overflow: hidden;
+    border-radius: 1.75rem;
     aspect-ratio: 4 / 3;
-    box-shadow: 0 20px 50px rgba(8, 52, 183, 0.14);
+    background: #c9d8f5;
+    border: 1px solid rgba(18, 63, 184, 0.18);
+    box-shadow: 0 24px 50px rgba(18, 53, 135, 0.16);
   }
 
-  .hero-visual img,
-  .hero-visual video {
+  .hero-media :global(img),
+  .hero-video {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
   }
 
-  .hero-visual--pano {
-    position: relative;
-    background: #0a0f1a;
+  .hero-media--video {
+    background: #0f1b31;
+  }
+
+  .video-toggle {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(15, 27, 49, 0.78);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .video-toggle[hidden] {
+    display: none;
+  }
+
+  .video-toggle:hover {
+    background: rgba(8, 52, 183, 0.92);
+  }
+
+  .video-toggle:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #0834b7;
+  }
+
+  .video-toggle-icon {
+    display: inline-flex;
+  }
+
+  .video-toggle-icon--play,
+  .video-toggle.is-paused .video-toggle-icon--pause {
+    display: none;
+  }
+
+  .video-toggle.is-paused .video-toggle-icon--play {
+    display: inline-flex;
+  }
+
+  .hero-media--pano {
+    background: #1b2a47;
   }
 
   .pano-container {
     position: absolute;
     inset: 0;
-    border-radius: 1.25rem;
-    overflow: hidden;
+    background-size: cover;
+    background-position: center;
   }
 
   .pano-hint {
     position: absolute;
-    bottom: 0.75rem;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+    bottom: 0.85rem;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.32rem 0.8rem;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px);
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 0.7rem;
-    font-weight: 700;
-    pointer-events: none;
-    transition: opacity 700ms ease;
-    white-space: nowrap;
-  }
-
-  .pano-hint.hidden { opacity: 0; }
-
-  /* ── Contenido + Stats ────────────────────────────── */
-  .content-section {
-    width: min(100%, 1120px);
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem 2rem;
-  }
-
-  .content-inner {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .text-col {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-
-  .text-col p {
-    color: #4a5568;
-    line-height: 1.8;
-    font-size: 1rem;
+    gap: 0.45rem;
     margin: 0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(15, 27, 49, 0.82);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity 600ms ease;
   }
 
-  /* ── Stats ────────────────────────────────────────── */
-  .stats-col {
-    position: sticky;
-    top: 2rem;
+  .pano-hint.is-hidden {
+    opacity: 0;
   }
 
-  .stats-grid {
+  /* ── Secciones ── */
+  .about,
+  .gallery,
+  .closing,
+  .footer {
+    width: min(100% - 3rem, 1132px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-title {
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    line-height: 1.05;
+  }
+
+  .about {
+    padding-top: clamp(3rem, 7vw, 5rem);
+  }
+
+  .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.65fr);
+    grid-template-areas: 'prose facts';
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+    margin-top: 1.5rem;
   }
 
-  .stat-card {
-    padding: 1.25rem 1.1rem;
-    border-radius: 1.25rem;
-    background: white;
-    border: 1px solid rgba(29, 39, 56, 0.07);
-    box-shadow: 0 8px 28px rgba(8, 52, 183, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+  .about-grid:not(:has(.facts)) {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'prose';
   }
 
-  .stat-valor {
-    display: block;
+  .prose {
+    grid-area: prose;
+    max-width: 66ch;
+  }
+
+  .prose p {
+    margin: 0;
+    color: #3a4a63;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .prose p + p {
+    margin-top: 1.1rem;
+  }
+
+  .facts {
+    grid-area: facts;
+    display: grid;
+    margin: 0;
+    border-top: 1px solid rgba(18, 63, 184, 0.2);
+  }
+
+  .fact {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(18, 63, 184, 0.2);
+  }
+
+  .fact dt {
     font-family: 'Sora', sans-serif;
-    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
     font-weight: 800;
     letter-spacing: -0.04em;
-    color: var(--brand);
-    line-height: 1;
-    transform-origin: left center;
+    line-height: 1.05;
+    color: #0834b7;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 
-  .stat-label {
-    display: block;
-    color: #5b6a82;
-    font-size: 0.78rem;
-    line-height: 1.4;
+  .fact dd {
+    margin: 0.3rem 0 0;
+    color: #3a4a63;
+    font-size: 0.92rem;
+    line-height: 1.45;
   }
 
-  /* ── Galería ──────────────────────────────────────── */
-  .gallery-section {
-    width: min(100%, 1120px);
-    margin: 0 auto;
-    padding: 0 1.5rem 2rem;
+  .fact dd::first-letter {
+    text-transform: uppercase;
   }
 
-  .gallery-inner {
+  /* ── Galería ── */
+  .gallery {
+    padding-top: clamp(3rem, 7vw, 5rem);
+  }
+
+  .gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .gallery-head p {
+    margin: 0;
+    color: #3a4a63;
+  }
+
+  .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
-    border-radius: 1.25rem;
-    overflow: hidden;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery-grid--single {
+    grid-template-columns: 1fr;
+    max-width: 52rem;
+  }
+
+  .gallery-grid--single .gallery-item {
+    aspect-ratio: 16 / 9;
+  }
+
+  .gallery-grid--row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .gallery-grid--row .gallery-item {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-grid--mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(9rem, 17vw, 14rem);
+    grid-auto-flow: dense;
+  }
+
+  .gallery-grid--mosaic .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .gallery-grid--mosaic .gallery-item:nth-child(6) {
+    grid-column: span 2;
   }
 
   .gallery-item {
-    aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 1rem;
+    background: #d5e1f7;
   }
 
-  .gallery-item img {
+  :global(html.js) .gallery-item.is-extra {
+    display: none;
+  }
+
+  :global(html.js) .gallery-grid.is-expanded .gallery-item.is-extra {
+    display: block;
+  }
+
+  .gallery-link {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
-    object-fit: cover;
-    transition: transform 400ms ease;
+    cursor: zoom-in;
   }
 
-  .gallery-item:hover img {
+  .gallery-link:focus-visible {
+    outline-offset: -4px;
+    outline-color: #ffffff;
+    box-shadow: inset 0 0 0 7px #0834b7;
+  }
+
+  .gallery-link :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-link:hover :global(img) {
     transform: scale(1.03);
   }
 
-  /* ── Apoyo ────────────────────────────────────────── */
-  .support-section {
-    width: min(100%, 1120px);
-    margin: 0 auto 4rem;
-    padding: 0 1.5rem;
-  }
-
-  .support-card {
-    display: grid;
-    grid-template-columns: 1fr auto;
+  .gallery-more {
+    display: inline-flex;
     align-items: center;
-    gap: 2rem;
-    padding: 2.25rem 2.25rem;
-    border-radius: 1.75rem;
-    background: linear-gradient(135deg, #101b33 0%, #15223c 100%);
-    box-shadow: 0 20px 50px rgba(17, 27, 51, 0.2);
-    overflow: hidden;
-    position: relative;
-  }
-
-  .support-kicker {
-    font-size: 0.72rem;
+    gap: 0.5rem;
+    min-height: 48px;
+    margin-top: 1rem;
+    padding: 0.8rem 1.3rem;
+    border: 2px solid #0834b7;
+    border-radius: 999px;
+    background: transparent;
+    color: #0834b7;
+    font: inherit;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #7b96c8;
-    margin: 0 0 0.6rem;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
-  .support-text {
-    color: #c7d4e8;
-    line-height: 1.7;
-    font-size: 0.98rem;
-    margin: 0 0 1.25rem;
+  .gallery-more[hidden] {
+    display: none;
   }
 
-  .support-actions {
-    display: flex;
-    flex-wrap: wrap;
+  .gallery-more:hover {
+    background: #0834b7;
+    color: #ffffff;
+  }
+
+  /* ── Cierre ── */
+  .closing {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    margin-top: clamp(3.5rem, 8vw, 5.5rem);
+    padding: clamp(1.6rem, 4vw, 2.75rem);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.16), transparent 34%),
+      linear-gradient(160deg, #1c4fe0 0%, #0834b7 60%, #062a93 100%);
+    color: #ffffff;
+    box-shadow: 0 24px 50px rgba(8, 52, 183, 0.26);
+  }
+
+  .closing h2 {
+    color: #ffffff;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    line-height: 1.08;
+  }
+
+  .closing-copy p {
+    max-width: 52ch;
+    margin: 0.9rem 0 0;
+    color: #e3ebff;
+    line-height: 1.65;
+  }
+
+  .closing-actions {
+    display: grid;
     gap: 0.65rem;
   }
 
-  .btn-primary,
-  .btn-secondary {
+  .closing-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.8rem 1.25rem;
-    border-radius: 0.9rem;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8rem 1.2rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    color: #ffffff;
     font-weight: 800;
-    font-size: 0.88rem;
-    text-decoration: none;
-    transition: transform 160ms ease, box-shadow 160ms ease;
-  }
-  .btn-primary:hover,
-  .btn-secondary:hover { transform: translateY(-2px); }
-
-  .btn-primary {
-    background: linear-gradient(180deg, #2a5ae3 0%, var(--brand) 100%);
-    color: white;
-    box-shadow: 0 8px 20px rgba(8, 52, 183, 0.35);
+    text-align: center;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
 
-  .btn-secondary {
-    background: rgba(255, 255, 255, 0.07);
-    color: #d0daf0;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+  .closing-button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
   }
 
-  .support-deco {
-    position: relative;
-    width: 90px;
-    height: 90px;
-    flex-shrink: 0;
+  .closing-button--primary {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #0834b7;
   }
 
-  .deco-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.1);
+  .closing-button--primary:hover {
+    background: #e8efff;
   }
-  .deco-ring-1 { inset: 0; }
-  .deco-ring-2 { inset: 12px; border-color: rgba(255,255,255,0.07); }
 
-  .deco-icon {
-    position: absolute;
-    inset: 0;
+  .closing a:focus-visible {
+    outline-color: #ffb547;
+  }
+
+  .closing--planning {
+    background:
+      radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.14), transparent 34%),
+      linear-gradient(160deg, #b8460f 0%, #9a3412 60%, #7c2d12 100%);
+    box-shadow: 0 24px 50px rgba(154, 52, 18, 0.24);
+  }
+
+  .closing--planning .closing-copy p {
+    color: #fff1e6;
+  }
+
+  .closing--planning .closing-button--primary {
+    color: #9a3412;
+  }
+
+  .closing--planning .closing-button--primary:hover {
+    background: #fff1e6;
+  }
+
+  /* ── Pie ── */
+  .footer {
+    padding: clamp(3.5rem, 8vw, 5rem) 0 2.5rem;
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .footer-intro h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.08;
+  }
+
+  .footer-intro p {
+    max-width: 48ch;
+    margin: 0.8rem 0 0;
+    color: #3a4a63;
+    line-height: 1.7;
+  }
+
+  .footer-list {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-list a,
+  .footer-list span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    color: #30435f;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-list a:hover {
+    color: #0834b7;
+  }
+
+  .subfooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(18, 63, 184, 0.16);
+    color: #3f4f68;
+    font-size: 0.9rem;
+  }
+
+  .subfooter p {
+    margin: 0;
+  }
+
+  .subfooter-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .subfooter-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #30435f;
+    font-weight: 700;
+  }
+
+  .subfooter-links a:hover {
+    color: #0834b7;
+  }
+
+  /* ── Visor de fotos ── */
+  .lightbox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 18, 36, 0.94);
+    color: #ffffff;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(10, 18, 36, 0.6);
+  }
+
+  .lightbox[open] {
     display: grid;
     place-items: center;
-    font-size: 2.1rem;
   }
 
-  /* ── Responsive ───────────────────────────────────── */
+  .lightbox-frame {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 4.5rem 1rem 1.5rem;
+  }
+
+  .lightbox-img {
+    max-width: min(100%, 1100px);
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    border-radius: 0.75rem;
+    object-fit: contain;
+  }
+
+  .lightbox-count {
+    margin: 0;
+    color: #dbe5ff;
+    font-weight: 700;
+  }
+
+  .lightbox-btn {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(15, 27, 49, 0.85);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .lightbox-btn:hover {
+    background: #0834b7;
+  }
+
+  .lightbox-btn:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  .lightbox-close {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-prev {
+    left: 1rem;
+  }
+
+  .lightbox-next {
+    right: 1rem;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1080px) {
+    .nav-links {
+      gap: 1.25rem;
+    }
+
+    .nav-secondary {
+      display: none;
+    }
+  }
+
   @media (max-width: 960px) {
-    .has-image .hero-inner {
-      grid-template-columns: 1fr;
+    .topbar {
+      padding: 0.7rem 1rem;
     }
-    .hero-visual {
-      aspect-ratio: 16 / 9;
+
+    .nav-links {
+      display: none;
     }
-    .content-inner {
-      grid-template-columns: 1fr;
-      gap: 2rem;
+
+    .has-media .hero-grid,
+    .about-grid,
+    .closing,
+    .footer-main {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .stats-col {
-      position: static;
+
+    .about-grid {
+      grid-template-areas: 'facts' 'prose';
     }
-    .support-deco { display: none; }
+
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.25rem;
+    }
+
+    .hero-media {
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-grid--mosaic {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
-  @media (max-width: 600px) {
-    .hero-title { font-size: 2rem; }
-
-    .stats-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
+  @media (max-width: 720px) {
+    .program-hero {
+      padding: 1.25rem 1rem 2.25rem;
+      border-bottom-left-radius: 1.5rem;
+      border-bottom-right-radius: 1.5rem;
     }
 
-    .stat-card { padding: 1rem 0.9rem; }
-
-    .support-card {
-      padding: 1.5rem 1.25rem;
-      grid-template-columns: 1fr;
+    .brand-copy {
+      font-size: 1.4rem;
     }
 
-    .gallery-inner {
-      grid-template-columns: 1fr;
+    .brand-mark {
+      width: 2.3rem;
+      height: 2.3rem;
     }
 
-    .text-col p { font-size: 0.95rem; }
+    .nav-cta-long {
+      display: none;
+    }
+
+    .nav-cta-short {
+      display: inline;
+    }
+
+    .crumbs {
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-media {
+      border-radius: 1.35rem;
+    }
+
+    .about,
+    .gallery,
+    .closing,
+    .footer {
+      width: calc(100% - 2rem);
+    }
+
+    .prose p {
+      font-size: 1rem;
+    }
+
+    .gallery-grid--mosaic {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 9.5rem;
+    }
+
+    .gallery-grid--mosaic .gallery-item:nth-child(6) {
+      grid-column: span 1;
+    }
+
+    .gallery-grid--mosaic .gallery-item:nth-child(8),
+    .gallery-grid--mosaic .gallery-item.is-last-odd {
+      grid-column: span 2;
+    }
+
+    .gallery-more {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .closing {
+      border-radius: 1.35rem;
+    }
+
+    .subfooter {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+      top: auto;
+      bottom: 1rem;
+      transform: none;
+    }
+
+    .lightbox-frame {
+      padding-bottom: 5rem;
+    }
+
+    .lightbox-img {
+      max-height: calc(100dvh - 11rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-cta:hover,
+    .nav-secondary:hover,
+    .primary-action:hover,
+    .secondary-action:hover,
+    .closing-button:hover,
+    .gallery-link:hover :global(img) {
+      transform: none;
+    }
   }
 </style>
 
 <script>
-  // ── Reveal scroll ──────────────────────────────────────────────
-  const initReveal = () => {
-    const items = document.querySelectorAll('[data-reveal]');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      items.forEach(el => el.classList.add('visible'));
-      return;
-    }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Video del programa ──
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  const videoToggle = document.querySelector<HTMLButtonElement>('.video-toggle');
+
+  if (video && videoToggle && !reducedMotion) {
+    video.removeAttribute('controls');
+    video.setAttribute('aria-hidden', 'true');
+    videoToggle.hidden = false;
+
+    const sync = () => {
+      const paused = video.paused;
+      videoToggle.classList.toggle('is-paused', paused);
+      videoToggle.setAttribute('aria-label', paused ? 'Reproducir video' : 'Pausar video');
+    };
+
+    let pausedByUser = false;
+    videoToggle.addEventListener('click', () => {
+      if (video.paused) {
+        pausedByUser = false;
+        video.play().catch(() => {});
+      } else {
+        pausedByUser = true;
+        video.pause();
+      }
+    });
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    sync();
 
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const siblings = [...(entry.target.parentElement?.children ?? [])];
-            const order = siblings.indexOf(entry.target);
-            const delay = order * 60;
-            setTimeout(() => entry.target.classList.add('visible'), delay);
-            io.unobserve(entry.target);
+          if (entry.isIntersecting && !pausedByUser) {
+            video.preload = 'auto';
+            video.play().catch(sync);
+          } else if (!entry.isIntersecting && !video.paused) {
+            video.pause();
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+      { threshold: 0.25 }
     );
-
-    items.forEach(el => io.observe(el));
-  };
-
-  // ── Contador de estadísticas ──────────────────────────────────
-  function parseValor(raw: string): { prefix: string; num: number; decimals: number; useDot: boolean; suffix: string } | null {
-    const m = raw.trim().match(/^([+\-]?)(\d[\d.,]*)(.*)$/);
-    if (!m) return null;
-
-    const prefix = m[1];
-    const numStr = m[2];
-    const suffix = m[3];
-
-    const useDot = /\.\d{3}$/.test(numStr) || /\.\d{3}[.,]/.test(numStr);
-    const clean = numStr.replace(/\./g, '').replace(/,/g, '.');
-    const num = parseFloat(clean);
-    if (isNaN(num)) return null;
-
-    const decimals = (clean.split('.')[1] ?? '').length;
-    return { prefix, num, decimals, useDot, suffix };
+    io.observe(video);
   }
 
-  function formatNum(n: number, parsed: ReturnType<typeof parseValor>): string {
-    if (!parsed) return String(n);
-    const { prefix, decimals, useDot, suffix } = parsed;
-    let s: string;
+  // ── Galería: ver todas ──
+  const moreButton = document.querySelector<HTMLButtonElement>('.gallery-more');
+  const galleryGrid = document.getElementById('galeria-fotos');
 
-    if (decimals > 0) {
-      s = n.toFixed(decimals);
-    } else {
-      s = String(Math.round(n));
-    }
-
-    if (useDot && Math.round(n) >= 1000) {
-      s = Math.round(n).toLocaleString('de-DE');
-    }
-
-    return prefix + s + suffix;
+  if (moreButton && galleryGrid) {
+    moreButton.hidden = false;
+    moreButton.addEventListener('click', () => {
+      galleryGrid.classList.add('is-expanded');
+      moreButton.setAttribute('aria-expanded', 'true');
+      galleryGrid.querySelector<HTMLAnchorElement>('.is-extra .gallery-link')?.focus();
+      moreButton.hidden = true;
+    });
   }
 
-  function easeOutCubic(t: number) { return 1 - Math.pow(1 - t, 3); }
+  // ── Visor de fotos ──
+  const lightbox = document.querySelector<HTMLDialogElement>('.lightbox');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.gallery-link'));
 
-  function animateStat(el: Element) {
-    const raw = (el as HTMLElement).dataset.valor ?? el.textContent ?? '';
-    const parsed = parseValor(raw);
-    if (!parsed || parsed.num === 0) return;
+  if (lightbox && links.length && typeof lightbox.showModal === 'function') {
+    const img = lightbox.querySelector<HTMLImageElement>('.lightbox-img')!;
+    const count = lightbox.querySelector<HTMLElement>('.lightbox-count')!;
+    let current = 0;
+    let opener: HTMLElement | null = null;
 
-    const duration = 1400;
-    const start = performance.now();
-    const target = parsed.num;
+    const show = (index: number) => {
+      current = (index + links.length) % links.length;
+      const link = links[current];
+      const thumb = link.querySelector('img');
+      img.src = link.dataset.full ?? link.href;
+      img.alt = thumb?.alt ?? '';
+      count.textContent = `Foto ${current + 1} de ${links.length}`;
+    };
 
-    el.textContent = formatNum(0, parsed);
+    links.forEach((link, index) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        opener = link;
+        show(index);
+        lightbox.showModal();
+      });
+    });
 
-    function tick(now: number) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = easeOutCubic(progress);
-      el.textContent = formatNum(eased * target, parsed);
+    lightbox.querySelector('.lightbox-close')?.addEventListener('click', () => lightbox.close());
+    lightbox.querySelector('.lightbox-prev')?.addEventListener('click', () => show(current - 1));
+    lightbox.querySelector('.lightbox-next')?.addEventListener('click', () => show(current + 1));
 
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        el.textContent = formatNum(target, parsed);
-        (el as HTMLElement).style.transition = 'transform 120ms ease-out';
-        (el as HTMLElement).style.transform = 'scale(1.1)';
-        setTimeout(() => {
-          (el as HTMLElement).style.transition = 'transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1)';
-          (el as HTMLElement).style.transform = 'scale(1)';
-        }, 130);
-      }
-    }
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
 
-    requestAnimationFrame(tick);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener('close', () => {
+      img.removeAttribute('src');
+      opener?.focus();
+    });
   }
 
-  const initCounters = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const statCards = document.querySelectorAll('.stat-card');
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const valorEl = entry.target.querySelector('.stat-valor');
-            if (valorEl) animateStat(valorEl);
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-
-    statCards.forEach(card => io.observe(card));
-  };
-
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    initReveal();
-    initCounters();
-  }));
-
-  // ── Panorama 360° ─────────────────────────────────────────────
+  // ── Panorama 360° ──
   const panoEl = document.querySelector<HTMLElement>('.pano-container[data-pano-src]');
   if (panoEl) {
     const src = panoEl.dataset.panoSrc!;
-    const hint = panoEl.closest('.hero-visual--pano')?.querySelector('.pano-hint');
+    const hint = panoEl.parentElement?.querySelector('.pano-hint');
 
     const initPano = () => {
       const css = document.createElement('link');
@@ -686,7 +1469,7 @@ const galleryImages = hasVideo ? images : images.slice(1);
           type: 'equirectangular',
           panorama: src,
           autoLoad: true,
-          autoRotate: -1.5,
+          autoRotate: reducedMotion ? 0 : -1.5,
           compass: false,
           showZoomCtrl: false,
           showFullscreenCtrl: false,
@@ -694,13 +1477,17 @@ const galleryImages = hasVideo ? images : images.slice(1);
           mouseZoom: false,
           hfov: 90,
         });
-        if (hint) setTimeout(() => hint.classList.add('hidden'), 3500);
+        panoEl.tabIndex = 0;
+        if (hint) setTimeout(() => hint.classList.add('is-hidden'), 4000);
       };
       document.head.appendChild(js);
     };
 
     const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) { initPano(); io.disconnect(); }
+      if (entries[0].isIntersecting) {
+        initPano();
+        io.disconnect();
+      }
     }, { threshold: 0.1 });
     io.observe(panoEl);
   }
