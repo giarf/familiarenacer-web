@@ -1,324 +1,785 @@
 ---
+import { Image } from 'astro:assets';
 import LucideIcon from './LucideIcon.astro';
+import logoRenacer from '../assets/logo-renacer-sin-fondo.png';
+
+const whatsappNumero = '56976233481';
+const whatsappContactoHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, quiero hacer una consulta.')}`;
+const whatsappMensualHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, tengo una duda sobre el aporte mensual.')}`;
+
+const SUGERIDO = 'Brote de Esperanza';
 
 const donationLinks = [
   {
     name: 'Gesto Solidario',
     amount: 'CLP 1.000 a CLP 4.000',
     description: 'Un pequeño gesto que también ayuda a sembrar esperanza.',
-    icon: 'HeartHandshake',
     href: 'https://app.reveniu.com/checkout-custom-link/tDRHQvX1T0JL1gdx8A7S0mM4RFqV25AR',
   },
   {
     name: 'Semilla Solidaria',
     amount: '$5.000',
     description: 'Inicia la ayuda y permite sembrar nuevas oportunidades.',
-    icon: 'Sprout',
     href: 'https://app.reveniu.com/checkout-custom-link/95bH9li3iYcdJKxuugTd1NV2s7n5sglH',
   },
   {
     name: 'Brote de Esperanza',
     amount: '$10.000',
     description: 'Ayuda a que nuevos proyectos comiencen a crecer.',
-    icon: 'Leaf',
     href: 'https://app.reveniu.com/checkout-custom-link/jwtYOw0vQOk5QyWXg8Zps9t6HMBfksmY',
   },
   {
     name: 'Árbol de Apoyo',
     amount: '$20.000',
     description: 'Fortalece el acompañamiento a niños y familias.',
-    icon: 'Users',
     href: 'https://app.reveniu.com/checkout-custom-link/dZEYJhCPUUQwOU8zqfYtsIIkGLpPPFsD',
   },
   {
     name: 'Sol Solidario',
     amount: '$30.000',
     description: 'Entrega la energía que permite que todo siga creciendo.',
-    icon: 'SunMedium',
     href: 'https://app.reveniu.com/checkout-custom-link/ayAQljPMkfiwbl8FOEl9SIBXU1u8wRhK',
   },
   {
     name: 'Raíz Fundadora',
     amount: '$40.000',
     description: 'Sostiene y da estabilidad al proyecto.',
-    icon: 'BadgeCheck',
     href: 'https://app.reveniu.com/checkout-custom-link/kX0o2VEFugphajKBGUDhQEUew9YqYDtt',
   },
   {
     name: 'Guardián de Renacer',
     amount: '$50.000 o más',
     description: 'Protege y cuida el futuro del centro y de quienes lo necesitan.',
-    icon: 'ShieldCheck',
     href: 'https://app.reveniu.com/checkout-custom-link/feN8IRS5PRiC2gC0XKqhwyBTus342V0d',
+  },
+];
+
+const destinos = [
+  {
+    nombre: 'Comedor Solidario',
+    texto: 'Alrededor de 60 almuerzos calientes, tres veces por semana, en más de 10 sectores de Quillota.',
+    href: '/programas/comedor-solidario/',
+  },
+  {
+    nombre: 'Canasta Familiar',
+    texto: 'Mercadería, frutas, verduras y artículos de higiene y aseo para familias que lo necesitan.',
+    href: '/programas/canasta-familiar/',
+  },
+  {
+    nombre: 'Ropero Solidario',
+    texto: 'Ropa en buen estado, seleccionada y entregada con respeto a necesidades reales.',
+    href: '/programas/ropero-solidario/',
+  },
+  {
+    nombre: 'Niños, niñas y jóvenes',
+    texto: 'Espacios de juego y aprendizaje como la Sala del Juguete y Germinando Sueños.',
+    href: '/#proyectos',
   },
 ];
 ---
 
-<main class="donations-page">
-  <div class="donations-shell">
-    <section class="donations-content">
-      <div class="content-heading">
-        <a href="/" class="back-link">← Volver a Renacer</a>
-        <p class="eyebrow">Formas de aportar</p>
-        <h2>Escoge la opción que mejor se ajuste a tu compromiso.</h2>
-        <p class="content-scale">Ordenado de menor a mayor aporte mensual.</p>
-      </div>
+<div class="monthly-page">
+  <header class="topbar">
+    <a href="/" class="brand">
+      <Image
+        class="brand-mark"
+        src={logoRenacer}
+        alt="Logo Renacer"
+        widths={[64, 96]}
+        sizes="48px"
+        loading="eager"
+      />
+      <span class="brand-copy">Renacer</span>
+    </a>
+    <nav class="topbar-links" aria-label="Principal">
+      <a class="topbar-text" href="/historia/">Historia</a>
+      <a class="topbar-cta" href="/#donar">
+        <LucideIcon name="HeartHandshake" size={18} />
+        <span>Donar <span class="hide-sm">a Renacer</span></span>
+      </a>
+    </nav>
+  </header>
 
-      <div class="links-grid">
-        {donationLinks.map((item) => (
-          <a
-            class="donation-card"
-            href={item.href}
-            target="_blank"
-            rel="nofollow sponsored noopener noreferrer"
-          >
-            <div class="card-icon">
-              <LucideIcon name={item.icon} size={22} />
-            </div>
-
-            <div class="card-copy">
-              <strong>{item.name}</strong>
-              <small>{item.description}</small>
-            </div>
-
-            <div class="card-meta">
-              <span class="card-amount">{item.amount}</span>
-            </div>
-
-            <span class="card-arrow">
-              <LucideIcon name="ArrowUpRight" size={18} />
-            </span>
+  <main>
+    <section class="hero" aria-labelledby="mensual-titulo">
+      <div class="hero-copy">
+        <h1 id="mensual-titulo">Hazte colaborador mensual de Renacer.</h1>
+        <p class="hero-lead">
+          Con un aporte fijo cada mes nos ayudas a planificar el Comedor Solidario, la Canasta
+          Familiar y el resto de los programas que acompañan a las familias de Quillota durante
+          todo el año.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#tramos">
+            Elegir mi aporte mensual
+            <LucideIcon name="ArrowDown" size={18} />
           </a>
-        ))}
+          <a class="secondary-action" href="/#donar">¿Prefieres un aporte único?</a>
+        </div>
+        <ul class="trust-list">
+          <li>
+            <LucideIcon name="ShieldCheck" size={18} />
+            Pago seguro a través de Reveniu
+          </li>
+          <li>
+            <LucideIcon name="Repeat" size={18} />
+            Desde $1.000 al mes, tú eliges el tramo
+          </li>
+          <li>
+            <LucideIcon name="MessageCircle" size={18} />
+            ¿Dudas? Te respondemos por WhatsApp
+          </li>
+        </ul>
+      </div>
+      <figure class="hero-photo">
+        <img
+          src="/uploads/programas/comedor-solidario/comedor-accion.jpeg"
+          alt="Una voluntaria de Renacer mete una bandeja al horno de barro para el Comedor Solidario"
+          width="1280"
+          height="720"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </section>
+
+    <section class="section tiers-section" id="tramos" aria-labelledby="tramos-titulo">
+      <div class="section-heading">
+        <h2 id="tramos-titulo">Elige tu aporte mensual.</h2>
+        <p>
+          Ordenados de menor a mayor. Al elegir uno se abre Reveniu para completar tu
+          suscripción en una pestaña nueva.
+        </p>
       </div>
 
-      <p class="footnote">
-        Si tienes dudas sobre aportes, coordinación institucional o donaciones directas, escríbenos
-        a `contacto@familiarenacer.cl`.
+      <ul class="tiers" role="list">
+        {donationLinks.map((item) => {
+          const sugerido = item.name === SUGERIDO;
+          return (
+            <li>
+              <a
+                class:list={['tier', { 'tier--suggested': sugerido }]}
+                href={item.href}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+              >
+                <span class="tier-amount">{item.amount}</span>
+                <span class="tier-copy">
+                  <strong>{item.name}</strong>
+                  <span>{item.description}</span>
+                  {sugerido && <em class="tier-note">Un buen punto de partida si es tu primera vez.</em>}
+                </span>
+                <span class="tier-go">
+                  Elegir
+                  <LucideIcon name="ArrowUpRight" size={18} />
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="tiers-help">
+        ¿Quieres cambiar tu tramo más adelante o tienes alguna duda con el pago?
+        <a href={whatsappMensualHref} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+        y lo vemos contigo.
       </p>
     </section>
-  </div>
-</main>
+
+    <section class="section destino-section" aria-labelledby="destino-titulo">
+      <div class="section-heading">
+        <h2 id="destino-titulo">Tu aporte llega a la acogida de cada día.</h2>
+        <p>
+          Un ingreso constante nos permite sostener los programas de Renacer en Quillota, que
+          funcionan desde 2002.
+        </p>
+      </div>
+      <ul class="destinos" role="list">
+        {destinos.map((destino) => (
+          <li>
+            <a href={destino.href}>
+              <strong>
+                {destino.nombre}
+                <LucideIcon name="ArrowRight" size={17} />
+              </strong>
+              <span>{destino.texto}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section help-section" aria-labelledby="ayuda-titulo">
+      <div class="help-band">
+        <div>
+          <h2 id="ayuda-titulo">¿Prefieres otra forma de ayudar?</h2>
+          <p>
+            Puedes hacer un aporte único con el monto que tú elijas, o escribirnos si quieres
+            coordinar una donación directa, una alianza o resolver una duda.
+          </p>
+        </div>
+        <div class="help-actions">
+          <a class="primary-action" href="/#donar">
+            <LucideIcon name="HeartHandshake" size={18} />
+            Hacer un aporte único
+          </a>
+          <a class="secondary-action" href={whatsappContactoHref} target="_blank" rel="noopener noreferrer">
+            <LucideIcon name="MessageCircle" size={18} />
+            Escríbenos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>Centro de Acogida para la Familia Renacer</strong><br />
+      Alfaro 1000, Quillota ·
+      <a href="mailto:contacto@familiarenacer.cl">contacto@familiarenacer.cl</a>
+    </p>
+    <div class="footer-links">
+      <a href="/">Inicio</a>
+      <a href="/historia/">Historia</a>
+      <a href="https://www.instagram.com/familia.renacer/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a
+        href="https://www.facebook.com/p/Centro-de-Acogida-para-la-Familia-Renacer-100070071410421/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Facebook
+      </a>
+    </div>
+  </footer>
+</div>
 
 <style>
-  .donations-page {
-    min-height: 100vh;
-    padding: 1.5rem;
-    background:
-      radial-gradient(circle at 10% 10%, rgba(8, 52, 183, 0.14), transparent 20%),
-      radial-gradient(circle at 88% 18%, rgba(60, 118, 255, 0.12), transparent 18%),
-      linear-gradient(180deg, #eef4ff 0%, #f7faff 40%, #eef4ff 100%);
-  }
-
-  .donations-shell {
-    width: min(100%, 760px);
+  .monthly-page {
+    width: min(100%, 1480px);
     margin: 0 auto;
+    background:
+      radial-gradient(circle at top left, rgba(18, 74, 214, 0.14), transparent 22%),
+      linear-gradient(180deg, #edf4ff 0%, #f5f9ff 30%, #eef4ff 100%);
   }
 
-  .donations-content {
-    border-radius: 1.7rem;
-    border: 1px solid rgba(18, 63, 184, 0.12);
-    background: rgba(255, 255, 255, 0.84);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 18px 42px rgba(16, 46, 120, 0.08);
-  }
-
-  .donations-content {
-    padding: 1.35rem;
-  }
-
-  .back-link {
-    display: inline-flex;
-    margin-bottom: 1rem;
-    color: #47649a;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .brand-badge,
-  .eyebrow {
-    display: inline-flex;
-    width: fit-content;
-    padding: 0.45rem 0.8rem;
-    border-radius: 999px;
-    background: rgba(8, 52, 183, 0.08);
-    color: #0834b7;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  h2,
-  strong {
-    font-family: 'Sora', sans-serif;
-    letter-spacing: -0.04em;
-    color: #122756;
-  }
-
-  .intro,
-  .footnote,
-  .card-copy small {
-    color: #5e6f8d;
-    line-height: 1.65;
-  }
-
-  .content-heading h2 {
-    margin-top: 0.55rem;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    line-height: 0.98;
-    max-width: 12ch;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-  }
-
-  .content-scale {
-    margin: 0.7rem 0 0;
-    color: #4a6796;
-    font-size: 0.92rem;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .content-heading {
-    display: grid;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .links-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-    margin-top: 1.35rem;
-  }
-
-  .donation-card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  /* Encabezado */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.9rem 1rem;
-    border-radius: 1rem;
-    border: 1px solid rgba(18, 63, 184, 0.1);
-    background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
-    box-shadow: 0 12px 28px rgba(18, 54, 144, 0.06);
-    text-decoration: none;
-    transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease,
-      background 180ms ease;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem clamp(1rem, 3vw, 2rem);
+    background: rgba(245, 249, 255, 0.86);
+    border-bottom: 1px solid rgba(18, 63, 184, 0.12);
+    backdrop-filter: blur(20px);
   }
 
-  .donation-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(8, 52, 183, 0.22);
-    background: linear-gradient(180deg, #ffffff 0%, #eaf1ff 100%);
-    box-shadow: 0 18px 34px rgba(8, 52, 183, 0.12);
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    color: #0f1b31;
   }
 
-  .card-icon {
-    width: 2.7rem;
-    height: 2.7rem;
+  .brand-mark {
+    width: 2.6rem;
+    height: 2.6rem;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(17, 50, 164, 0.24));
+  }
+
+  .brand-copy {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .topbar-text {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.4rem;
+    color: #43536c;
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .topbar-text:hover {
+    color: #0a36b3;
+  }
+
+  /* Botones */
+  .topbar-cta,
+  .primary-action,
+  .secondary-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.8rem 1.2rem;
     border-radius: 999px;
-    background: radial-gradient(circle at 30% 30%, rgba(86, 135, 255, 0.24), rgba(8, 52, 183, 0.1));
-    color: #0834b7;
+    font-weight: 800;
     transition:
-      background 180ms ease,
-      color 180ms ease,
       transform 180ms ease,
-      box-shadow 180ms ease;
+      background-color 180ms ease,
+      color 180ms ease;
   }
 
-  .card-icon :global(svg) {
-    transition: color 180ms ease, transform 180ms ease;
-  }
-
-  .donation-card:hover .card-icon,
-  .card-icon:hover {
-    background: #0834b7;
+  .topbar-cta,
+  .primary-action {
+    background: linear-gradient(180deg, #1c4fe0 0%, #0834b7 100%);
     color: #ffffff;
-    transform: scale(1.04);
-    box-shadow: 0 14px 24px rgba(8, 52, 183, 0.22);
+    box-shadow: 0 16px 30px rgba(8, 52, 183, 0.24);
   }
 
-  .donation-card:hover .card-icon :global(svg),
-  .card-icon:hover :global(svg) {
-    color: #ffffff;
+  .topbar-cta {
+    font-size: 0.9rem;
+    padding-block: 0.7rem;
   }
 
-  .card-copy {
+  .secondary-action {
+    border: 1px solid rgba(8, 52, 183, 0.18);
+    background: rgba(255, 255, 255, 0.9);
+    color: #16305a;
+  }
+
+  .topbar-cta:hover,
+  .primary-action:hover,
+  .secondary-action:hover {
+    transform: translateY(-2px);
+  }
+
+  a:focus-visible {
+    outline: 3px solid #ffb547;
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  .topbar-cta:focus-visible,
+  .primary-action:focus-visible,
+  .secondary-action:focus-visible {
+    border-radius: 999px;
+  }
+
+  /* Tipografía */
+  h1,
+  h2 {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.05em;
+    color: #10214b;
+  }
+
+  /* Hero */
+  .hero {
     display: grid;
-    gap: 0.25rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) 1.5rem 1rem;
   }
 
-  .card-copy strong {
-    font-size: 0.98rem;
+  .hero h1 {
+    max-width: 15ch;
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    line-height: 1.04;
   }
 
-  .card-amount {
+  .hero-lead {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    color: #3a4a63;
+    font-size: clamp(1rem, 1.2vw, 1.08rem);
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.4rem;
+  }
+
+  .trust-list {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #2c3c58;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .trust-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .trust-list :global(svg) {
+    flex: none;
+    color: #0834b7;
+  }
+
+  .hero-photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    box-shadow: 0 24px 50px rgba(16, 46, 120, 0.16);
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 40% center;
+  }
+
+  /* Secciones */
+  .section,
+  .footer {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+  }
+
+  .section {
+    padding-top: clamp(3rem, 7vw, 5rem);
+    scroll-margin-top: 4.5rem;
+  }
+
+  .section-heading {
+    max-width: 44rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading h2,
+  .help-band h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+    line-height: 1.06;
+  }
+
+  .section-heading p,
+  .help-band p {
+    margin: 0.8rem 0 0;
+    color: #3a4a63;
+    line-height: 1.7;
+  }
+
+  /* Tramos */
+  .tiers {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tier {
+    display: grid;
+    grid-template-columns: minmax(9.5rem, 13rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 1.4rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(8, 52, 183, 0.14);
+    background: #ffffff;
+    color: #13203a;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .tier:hover {
+    border-color: rgba(8, 52, 183, 0.4);
+    box-shadow: 0 16px 32px rgba(8, 52, 183, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .tier--suggested {
+    border: 2px solid #0834b7;
+    background: #f1f5ff;
+  }
+
+  .tier-amount {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #0834b7;
+  }
+
+  .tier-copy {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .tier-copy strong {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.02rem;
+    letter-spacing: -0.03em;
+  }
+
+  .tier-copy span {
+    color: #3a4a63;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .tier-note {
+    color: #0834b7;
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .tier-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 2px solid #0834b7;
     color: #0834b7;
     font-weight: 800;
-    font-size: 1.05rem;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
   }
 
-  .card-copy small {
-    font-size: 0.83rem;
+  .tier:hover .tier-go,
+  .tier--suggested .tier-go {
+    background: #0834b7;
+    color: #ffffff;
   }
 
-  .card-meta {
-    display: inline-grid;
-    justify-items: end;
-    gap: 0;
-    text-align: right;
+  .tiers-help {
+    margin: 1.25rem 0 0;
+    color: #3a4a63;
+    line-height: 1.65;
   }
 
-  .card-arrow {
+  .tiers-help a,
+  .footer a {
     color: #0834b7;
-    transition: transform 180ms ease, color 180ms ease;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .donation-card:hover .card-arrow {
-    transform: translate(2px, -2px);
+  /* Destino */
+  .destinos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(8, 52, 183, 0.14);
   }
 
-  .footnote {
-    margin: 1.2rem 0 0;
-    font-size: 0.86rem;
-    text-align: center;
+  .destinos li {
+    border-bottom: 1px solid rgba(8, 52, 183, 0.14);
   }
 
-  @media (max-width: 980px) {
-    .donations-shell {
+  .destinos a {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.15rem 0;
+    color: #13203a;
+  }
+
+  .destinos strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Sora', sans-serif;
+    font-size: 1.12rem;
+    letter-spacing: -0.03em;
+  }
+
+  .destinos strong :global(svg) {
+    color: #0834b7;
+    transition: transform 180ms ease;
+  }
+
+  .destinos a:hover strong {
+    color: #0834b7;
+  }
+
+  .destinos a:hover strong :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .destinos span {
+    color: #3a4a63;
+    line-height: 1.6;
+  }
+
+  /* Otras formas */
+  .help-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) auto;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 1.75rem;
+    background: #e3edff;
+  }
+
+  .help-band h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  }
+
+  .help-actions {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  /* Pie */
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding-block: 1.75rem 2.25rem;
+    border-top: 1px solid rgba(18, 63, 184, 0.12);
+    color: #3a4a63;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .footer p {
+    margin: 0;
+  }
+
+  .footer strong {
+    color: #13203a;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #16305a;
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: #0834b7;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-photo img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .help-band {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .tier {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.4rem 1rem;
+      padding: 1rem 1.1rem;
+    }
+
+    .tier-amount {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .tier-copy {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .tier-go {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .destinos {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-actions a,
+    .help-actions a {
       width: 100%;
     }
   }
 
-  @media (max-width: 520px) {
-    .donations-page {
-      padding: 0.85rem;
+  @media (max-width: 480px) {
+    .hide-sm {
+      display: none;
     }
 
-    .donations-content {
-      padding: 1.1rem;
-      border-radius: 1.35rem;
+    .brand-copy {
+      font-size: 1.35rem;
     }
 
-    .donation-card {
-      grid-template-columns: auto 1fr auto;
-      align-items: start;
+    .brand-mark {
+      width: 2.2rem;
+      height: 2.2rem;
     }
 
-    .card-meta {
-      grid-column: 2;
-      justify-items: start;
-      text-align: left;
-      margin-top: 0.2rem;
+    .topbar-text {
+      font-size: 0.9rem;
+    }
+
+    .hero,
+    .section,
+    .footer {
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topbar-cta,
+    .primary-action,
+    .secondary-action,
+    .tier,
+    .destinos strong :global(svg) {
+      transition: none;
+    }
+
+    .topbar-cta:hover,
+    .primary-action:hover,
+    .secondary-action:hover,
+    .tier:hover {
+      transform: none;
     }
   }
 </style>
