@@ -6,10 +6,10 @@
 
 :root {
   color-scheme: light;
-  --bg: #f7fbf7;
+  --bg: #f5f9ff;
   --surface: #ffffff;
-  --surface-soft: #f1f8f2;
-  --surface-muted: #edf6ee;
+  --surface-soft: #eef4ff;
+  --surface-muted: #e7efff;
   --ink: #1d2738;
   --muted: #53627b;
   --line: rgba(29, 39, 56, 0.12);
@@ -26,7 +26,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: linear-gradient(180deg, #fbfdfb 0%, #f4faf5 100%);
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
   color: var(--ink);
   font-family: 'Manrope', sans-serif;
 }
@@ -39,4 +39,14 @@ a {
 img {
   max-width: 100%;
   display: block;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
