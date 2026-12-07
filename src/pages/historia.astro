@@ -1,22 +1,47 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import LucideIcon from '../components/LucideIcon.astro';
+import logoRenacer from '../assets/logo-renacer-sin-fondo.png';
 
-const hitos = [
+const whatsappNumero = '56976233481';
+const whatsappVoluntariadoHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, me gustaría ser voluntario/a. ¿Cómo puedo participar?')}`;
+const whatsappContactoHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, quiero hacer una consulta.')}`;
+
+type Foto = { src: string; width: number; height: number; alt: string };
+
+const foto = (nombre: string, width: number, height: number, alt: string): Foto => ({
+  src: `/uploads/historia/${nombre}.jpg`,
+  width,
+  height,
+  alt,
+});
+
+const fotoPortada = foto(
+  'era1-01',
+  1032,
+  774,
+  'Grupo numeroso de voluntarios, vecinos y familias de Renacer posando juntos al aire libre'
+);
+
+const hitos: { año: string; titulo: string; texto: string; foto?: Foto }[] = [
   {
     año: '2002',
     titulo: 'Fundación',
     texto: 'El 2 de diciembre nace el Centro de Acogida para la Familia Renacer en Quillota, con el propósito de acompañar y desarrollar integralmente a las familias del sector.',
+    foto: foto('era1-08', 1032, 774, 'Niñas y niños presentando un acto navideño frente a sus familias'),
   },
   {
     año: '2003',
     titulo: 'Primer espacio propio',
     texto: 'Gracias al apoyo de la Ilustre Municipalidad de Quillota, se obtiene un primer espacio en comodato, habilitado con el trabajo de voluntarios y familias de la comunidad.',
+    foto: foto('era1-02', 1032, 774, 'Voluntarios trabajando en la estructura de madera de un techo'),
   },
   {
     año: '2004',
     titulo: 'Infraestructura sólida',
     texto: 'La organización internacional World Mission contribuye a la construcción de una infraestructura permanente, permitiendo consolidar los programas y ampliar el alcance comunitario.',
+    foto: foto('era2-08', 993, 591, 'Voluntarios montando la techumbre de una construcción de ladrillo'),
   },
   {
     año: '2011',
@@ -27,570 +52,937 @@ const hitos = [
     año: 'Hoy',
     titulo: 'Proyección continua',
     texto: 'Renacer continúa ampliando su impacto con nuevos programas, respondiendo a necesidades sociales emergentes y promoviendo el bienestar familiar con dignidad.',
+    foto: foto('era3-03', 1280, 960, 'Niñas y niños sosteniendo carteles frente a un lienzo de Renacer'),
   },
 ];
 
-const galeria = [
-  '/uploads/historia/era1-01.jpg',
-  '/uploads/historia/era1-02.jpg',
-  '/uploads/historia/era1-03.jpg',
-  '/uploads/historia/era1-04.jpg',
-  '/uploads/historia/era1-05.jpg',
-  '/uploads/historia/era1-06.jpg',
-  '/uploads/historia/era1-07.jpg',
-  '/uploads/historia/era1-08.jpg',
-  '/uploads/historia/era2-01.jpg',
-  '/uploads/historia/era2-02.jpg',
-  '/uploads/historia/era2-03.jpg',
-  '/uploads/historia/era2-04.jpg',
-  '/uploads/historia/era2-05.jpg',
-  '/uploads/historia/era2-06.jpg',
-  '/uploads/historia/era2-07.jpg',
-  '/uploads/historia/era2-08.jpg',
-  '/uploads/historia/era2-09.jpg',
-  '/uploads/historia/era2-10.jpg',
-  '/uploads/historia/era3-01.jpg',
-  '/uploads/historia/era3-02.jpg',
-  '/uploads/historia/era3-03.jpg',
+const galeriaDestacada: Foto[] = [
+  foto('era2-02', 960, 1280, 'Niñas y niños compartiendo en una sala decorada con un árbol pintado en la pared'),
+  foto('era2-06', 1280, 960, 'Niñas trabajando en una mesa junto a dos mujeres, en una sala con murales'),
+  foto('era2-03', 1280, 960, 'Niñas, niños y adultos reunidos en una sala de paredes celestes'),
+  foto('era1-03', 1032, 774, 'Grupo de personas reunidas frente a un muro de ladrillo, con los cerros de fondo'),
+  foto('era2-09', 1280, 960, 'Familias reunidas al aire libre al atardecer'),
+  foto('era3-01', 1032, 774, 'Niños jugando taca-taca al aire libre'),
+];
+
+const galeriaArchivo: Foto[] = [
+  foto('era1-04', 1032, 774, 'Construcciones de madera deterioradas en un terreno de tierra'),
+  foto('era2-01', 1080, 562, 'Construcciones de madera antiguas con los cerros de fondo'),
+  foto('era1-05', 1032, 774, 'Fachada de una construcción de madera deteriorada'),
+  foto('era1-06', 774, 1032, 'Interior de una construcción de madera con tablas sueltas en el suelo'),
+  foto('era1-07', 1032, 774, 'Sala vacía con el piso deteriorado'),
+  foto('era2-05', 960, 1280, 'Muro interior deteriorado con cañerías a la vista'),
+  foto('era2-04', 908, 623, 'Terreno con estructuras de madera en ruinas y los cerros de fondo'),
+  foto('era3-02', 960, 1280, 'Niñas y niños limpiando un terreno'),
+  foto('era2-07', 1280, 960, 'Grupo de personas conversando en una sala'),
 ];
 ---
 
 <Layout
   title="Nuestra Historia | Renacer"
-  description="Más de veinte años acompañando familias en Quillota. Conoce la historia del Centro de Acogida para la Familia Renacer."
+  description="Desde 2002 acompañando familias en Quillota. Conoce la historia del Centro de Acogida para la Familia Renacer, sus hitos y fotografías de archivo."
+  image="/uploads/historia/era1-01.jpg"
 >
-  <main class="historia-page">
+  <div class="historia-shell">
+    <nav class="topbar" aria-label="Principal">
+      <a href="/" class="brand">
+        <Image
+          class="brand-mark"
+          src={logoRenacer}
+          alt="Logo Renacer"
+          widths={[64, 96]}
+          sizes="48px"
+          loading="eager"
+        />
+        <span class="brand-copy">Renacer</span>
+      </a>
 
-    <!-- Hero -->
-    <section class="historia-hero">
-      <div class="hero-backdrop"></div>
-      <div class="hero-inner">
-        <a href="/" class="back-link">
-          <LucideIcon name="ArrowLeft" size={16} />
-          Volver a Renacer
-        </a>
-        <p class="eyebrow">
-          <LucideIcon name="BookOpen" size={14} />
-          Desde 2002
-        </p>
-        <h1>Nuestra Historia</h1>
-        <p class="hero-lead">
-          El Centro de Acogida para la Familia Renacer es una organización sin fines de lucro
-          fundada el 2 de diciembre de 2002 en Quillota, con el propósito de brindar acogida,
-          acompañamiento y desarrollo integral para las familias, inspirado en principios
-          cristianos y valores universales.
-        </p>
-        <p class="hero-lead">
-          Sus inicios estuvieron marcados por el trabajo directo con niños y niñas del sector,
-          a través de actividades recreativas y formación humana, comenzando incluso en espacios
-          abiertos antes de contar con infraestructura propia.
-        </p>
+      <div class="nav-links">
+        <a href="/historia/" aria-current="page">Historia</a>
+        <a href="/#proyectos">Programas</a>
+        <a href="/#donar">Donar</a>
       </div>
-    </section>
 
-    <!-- Timeline -->
-    <section class="timeline-section">
-      <div class="section-inner">
-        <p class="section-eyebrow">Hitos</p>
-        <h2>Más de veinte años de presencia en la comunidad</h2>
-        <div class="timeline" data-reveal>
-          {hitos.map((hito, i) => (
-            <article class="hito">
-              <div class="hito-año">{hito.año}</div>
-              <div class="hito-connector">
-                <div class="hito-dot"></div>
-                {i < hitos.length - 1 && <div class="hito-line"></div>}
-              </div>
-              <div class="hito-content">
+      <div class="nav-actions">
+        <a class="nav-secondary" href="/colaboradormensual/">
+          <LucideIcon name="HeartHandshake" size={18} />
+          Colaborar mensualmente
+        </a>
+        <a class="nav-cta" href="/#donar">
+          <LucideIcon name="Heart" size={18} />
+          Donar a Renacer
+        </a>
+      </div>
+
+      <a class="nav-cta nav-donate-mobile" href="/#donar">
+        <LucideIcon name="Heart" size={16} />
+        Donar
+      </a>
+    </nav>
+
+    <main>
+      <section class="hero" aria-labelledby="historia-titulo">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="historia-titulo">Más de veinte años acompañando a las familias de Quillota.</h1>
+            <p class="hero-lead">
+              El Centro de Acogida para la Familia Renacer es una organización sin fines de lucro
+              fundada el 2 de diciembre de 2002 en Quillota, para brindar acogida, acompañamiento y
+              desarrollo integral a las familias, inspirada en principios cristianos y valores
+              universales.
+            </p>
+            <p class="hero-lead">
+              Sus inicios estuvieron marcados por el trabajo directo con niños y niñas del sector,
+              con actividades recreativas y formación humana, comenzando incluso en espacios
+              abiertos antes de contar con infraestructura propia.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="/#donar">
+                <LucideIcon name="HeartHandshake" size={18} />
+                Donar a Renacer
+              </a>
+              <a class="secondary-action" href="#hitos">
+                <LucideIcon name="ArrowDown" size={18} />
+                Recorrer nuestra historia
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-photo">
+            <img
+              src={fotoPortada.src}
+              width={fotoPortada.width}
+              height={fotoPortada.height}
+              alt={fotoPortada.alt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <figcaption>Fotografía de archivo de Renacer, primeros años.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section faith" aria-labelledby="fe-titulo">
+        <h2 id="fe-titulo">Una obra de Dios, de principio a fin.</h2>
+        <p>
+          Así entendemos lo que ha pasado en Renacer desde ese primer día de 2002. Cada espacio
+          levantado, cada voluntario que llegó y cada familia que cruzó nuestra puerta son, para
+          nosotros, fruto de la fe y del amor al prójimo, que se hace concreto en el servicio
+          cotidiano.
+        </p>
+      </section>
+
+      <section class="section timeline-section" id="hitos" aria-labelledby="hitos-titulo">
+        <div class="section-heading">
+          <h2 id="hitos-titulo">Los hitos que nos trajeron hasta hoy</h2>
+          <p>Desde los primeros encuentros con niños del sector hasta los programas de cada semana.</p>
+        </div>
+
+        <ol class="timeline">
+          {hitos.map((hito) => (
+            <li class={`hito${hito.foto ? '' : ' hito--sin-foto'}`}>
+              <div class="hito-texto">
+                <p class="hito-año">{hito.año}</p>
                 <h3>{hito.titulo}</h3>
                 <p>{hito.texto}</p>
               </div>
-            </article>
+              {hito.foto && (
+                <figure class="hito-foto">
+                  <img
+                    src={hito.foto.src}
+                    width={hito.foto.width}
+                    height={hito.foto.height}
+                    alt={hito.foto.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p class="archivo-nota">Fotografías de archivo de Renacer.</p>
+      </section>
+
+      <section class="section galeria-section" aria-labelledby="galeria-titulo">
+        <div class="section-heading">
+          <h2 id="galeria-titulo">Momentos del archivo</h2>
+          <p>
+            Encuentros, celebraciones y trabajo compartido con las familias, guardados en
+            fotografías de papel durante todos estos años.
+          </p>
+        </div>
+
+        <div class="galeria">
+          {galeriaDestacada.map((f) => (
+            <figure class="galeria-item">
+              <img src={f.src} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
+            </figure>
           ))}
         </div>
-      </div>
-    </section>
 
-    <!-- Galería stack -->
-    <section class="galeria-section">
-      <div class="section-inner">
-        <div class="galeria-header" data-reveal>
-          <p class="section-eyebrow">Fotografías</p>
-          <h2>Momentos que definen nuestra historia</h2>
-        </div>
-        <div class="stack-wrapper" data-reveal>
-          <div class="stack" id="foto-stack">
-            {galeria.map((src, i) => (
-              <div class="stack-card" data-index={i}>
-                <img src={src} alt={`Fotografía histórica de Renacer`} loading={i < 4 ? 'eager' : 'lazy'} draggable="false" />
-              </div>
+        <details class="archivo">
+          <summary>
+            <LucideIcon name="Images" size={18} />
+            Ver más fotografías del archivo ({galeriaArchivo.length})
+            <LucideIcon name="ChevronDown" size={18} class="archivo-chevron" />
+          </summary>
+          <div class="galeria galeria--archivo">
+            {galeriaArchivo.map((f) => (
+              <figure class="galeria-item">
+                <img src={f.src} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
+              </figure>
             ))}
           </div>
-          <div class="stack-controls">
-            <button class="stack-btn" id="stack-prev" aria-label="Anterior">
-              <LucideIcon name="ChevronLeft" size={20} />
-            </button>
-            <span class="stack-counter" id="stack-counter">1 / {galeria.length}</span>
-            <button class="stack-btn" id="stack-next" aria-label="Siguiente">
-              <LucideIcon name="ChevronRight" size={20} />
-            </button>
+        </details>
+      </section>
+
+      <section class="section cierre" aria-labelledby="cierre-titulo">
+        <div class="cierre-panel">
+          <h2 id="cierre-titulo">La historia sigue escribiéndose con tu ayuda.</h2>
+          <p>
+            Hoy Renacer continúa respondiendo a nuevas necesidades sociales, con iniciativas como el
+            apoyo a familias migrantes, la alimentación comunitaria y proyectos de inclusión. Un
+            espacio de apoyo integral que promueve el bienestar familiar y entornos seguros para
+            niños, niñas y sus familias. Lo que Dios comenzó aquí en 2002 lo seguimos sosteniendo
+            entre todos.
+          </p>
+          <div class="cierre-actions">
+            <a class="cierre-btn cierre-btn--primary" href="/#donar">
+              <LucideIcon name="HeartHandshake" size={18} />
+              Donar a Renacer
+            </a>
+            <a class="cierre-btn" href="/colaboradormensual/">
+              <LucideIcon name="Repeat" size={18} />
+              Colaborar mensualmente
+            </a>
+            <a class="cierre-btn" href={whatsappVoluntariadoHref} target="_blank" rel="noopener noreferrer">
+              <LucideIcon name="MessageCircle" size={18} />
+              Ser voluntario por WhatsApp
+            </a>
           </div>
+          <a class="cierre-link" href="/#proyectos">
+            Ver todos los programas
+            <LucideIcon name="ArrowRight" size={16} />
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <div>
+          <p class="footer-name">Centro de Acogida para la Familia Renacer</p>
+          <p>Alfaro 1000, Quillota, Valparaíso · Lunes a viernes, 09:00 a 18:00 hrs</p>
+        </div>
+        <div class="footer-links">
+          <a href={whatsappContactoHref} target="_blank" rel="noopener noreferrer">
+            <LucideIcon name="MessageCircle" size={18} />
+            WhatsApp +56 9 7623 3481
+          </a>
+          <a href="mailto:contacto@familiarenacer.cl">
+            <LucideIcon name="Mail" size={18} />
+            contacto@familiarenacer.cl
+          </a>
         </div>
       </div>
-    </section>
-
-    <!-- Cierre -->
-    <section class="cierre-section" data-reveal>
-      <div class="cierre-card">
-        <p class="cierre-kicker">Hoy</p>
-        <p class="cierre-texto">
-          Renacer continúa respondiendo a nuevas necesidades sociales, incorporando iniciativas
-          como el apoyo a familias migrantes, la entrega de alimentación comunitaria y proyectos
-          de inclusión. Un espacio de apoyo integral que promueve el bienestar familiar y
-          entornos seguros para niños, niñas y sus familias.
-        </p>
-        <a class="cierre-btn" href="/#proyectos">Ver todos los programas</a>
+      <div class="subfooter">
+        <p>© 2026 Centro Renacer. Todos los derechos reservados.</p>
+        <div class="subfooter-links">
+          <a href="/">Inicio</a>
+          <a href="https://www.instagram.com/familia.renacer/" rel="noopener noreferrer" target="_blank">Instagram</a>
+          <a
+            href="https://www.facebook.com/p/Centro-de-Acogida-para-la-Familia-Renacer-100070071410421/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Facebook
+          </a>
+          <a href="/colaboradormensual/">Colaborador mensual</a>
+        </div>
       </div>
-    </section>
-
-  </main>
+    </footer>
+  </div>
 </Layout>
 
 <style>
-  .historia-page {
-    width: 100%;
+  .historia-shell {
+    width: min(100%, 1480px);
+    margin: 0 auto;
+    padding-bottom: 2rem;
+    background:
+      radial-gradient(circle at top left, rgba(18, 74, 214, 0.14), transparent 18%),
+      linear-gradient(180deg, #edf4ff 0%, #f5f9ff 26%, #eef4ff 100%);
   }
 
-  /* ── Hero ─────────────────────────────── */
-  .historia-hero {
+  /* ── Barra superior (igual a la portada) ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    background: rgba(245, 249, 255, 0.86);
+    border-bottom: 1px solid rgba(18, 63, 184, 0.12);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 26px rgba(18, 63, 184, 0.05);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 44px;
+    color: #0f1b31;
+  }
+
+  .brand-mark {
+    width: 2.8rem;
+    height: 2.8rem;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(17, 50, 164, 0.24));
+  }
+
+  .brand-copy {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #43536c;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+
+  .nav-links a:hover,
+  .subfooter-links a:hover,
+  .footer-links a:hover {
+    color: #0a36b3;
+  }
+
+  .nav-links a[aria-current='page'] {
+    color: #0834b7;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+
+  .nav-actions,
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .nav-cta,
+  .nav-secondary,
+  .primary-action,
+  .secondary-action,
+  .cierre-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .nav-cta,
+  .primary-action {
+    background: linear-gradient(180deg, #1c4fe0 0%, #0834b7 100%);
+    color: white;
+    box-shadow: 0 16px 30px rgba(8, 52, 183, 0.24);
+  }
+
+  .nav-secondary,
+  .secondary-action {
+    border: 1px solid rgba(8, 52, 183, 0.12);
+    background: rgba(255, 255, 255, 0.84);
+    color: #16305a;
+  }
+
+  .nav-cta,
+  .nav-secondary {
+    padding: 0.9rem 1.2rem;
+    font-size: 0.88rem;
+  }
+
+  .primary-action,
+  .secondary-action {
+    padding: 0.9rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .nav-cta:hover,
+  .nav-secondary:hover,
+  .primary-action:hover,
+  .secondary-action:hover,
+  .cierre-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-donate-mobile {
+    display: none;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #0834b7;
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  .cierre a:focus-visible {
+    outline-color: #ffb547;
+  }
+
+  /* ── Tipografía común ── */
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.05em;
+    color: #13203a;
+  }
+
+  .section {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: 5rem 1.5rem 0;
+  }
+
+  .section-heading {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(2rem, 4.3vw, 3.2rem);
+    line-height: 1.04;
+  }
+
+  .section-heading p {
+    margin: 0.8rem 0 0;
+    color: #3a4a63;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* ── Hero ── */
+  .hero {
     position: relative;
-    padding: clamp(2.5rem, 5svh, 4rem) 1.5rem clamp(3rem, 6svh, 5rem);
+    overflow: hidden;
+    padding: clamp(2rem, 4svh, 3.25rem) 1.5rem 3rem;
   }
 
   .hero-backdrop {
     position: absolute;
     inset: 0;
+    border-bottom-left-radius: 2rem;
+    border-bottom-right-radius: 2rem;
     background:
-      radial-gradient(ellipse 65% 55% at 10% 15%, rgba(8, 52, 183, 0.14), transparent),
-      linear-gradient(160deg, #edf2ff 0%, #f0f5ff 50%, #e8f0fe 100%);
-    border-bottom-left-radius: 1.5rem;
-    border-bottom-right-radius: 1.5rem;
+      radial-gradient(circle at 12% 14%, rgba(27, 83, 224, 0.24), transparent 26%),
+      radial-gradient(circle at 84% 18%, rgba(62, 120, 255, 0.18), transparent 24%),
+      linear-gradient(140deg, #dce9ff 0%, #eef5ff 30%, #e0ebff 64%, #d4e2ff 100%);
   }
 
-  .hero-inner {
+  .hero-grid {
     position: relative;
     z-index: 1;
-    width: min(100%, 760px);
+    width: min(100%, 1160px);
     margin: 0 auto;
-  }
-
-  .back-link {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
     align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 1.5rem;
-    color: #52637a;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: color 150ms;
-  }
-  .back-link:hover { color: #0834b7; }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-    background: rgba(8, 52, 183, 0.09);
-    color: #0a36b3;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
   }
 
-  h1 {
-    font-family: 'Sora', sans-serif;
-    font-size: clamp(2.4rem, 5vw, 3.8rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
+  .hero h1 {
+    max-width: 17ch;
+    font-size: clamp(2.2rem, 4.2vw, 3.45rem);
+    line-height: 1.04;
     color: #10214b;
-    margin: 0 0 1.2rem;
-    line-height: 1.02;
   }
 
   .hero-lead {
-    color: #4a5c73;
-    font-size: clamp(0.97rem, 1.3vw, 1.07rem);
-    line-height: 1.75;
-    margin: 0 0 0.9rem;
-    max-width: 60ch;
+    max-width: 36rem;
+    margin: 1rem 0 0;
+    color: #3a4a63;
+    font-size: clamp(0.96rem, 1.2vw, 1.04rem);
+    line-height: 1.7;
   }
 
-  /* ── Secciones comunes ────────────────── */
-  .section-inner {
-    width: min(100%, 1100px);
-    margin: 0 auto;
-    padding: 0 1.5rem;
+  .hero-actions {
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
   }
 
-  .section-eyebrow {
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #0a36b3;
-    margin: 0 0 0.5rem;
-  }
-
-  h2 {
-    font-family: 'Sora', sans-serif;
-    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    color: #13203a;
-    margin: 0 0 2.5rem;
-    line-height: 1.08;
-  }
-
-  /* ── Timeline ─────────────────────────── */
-  .timeline-section {
-    padding: 5rem 0 4rem;
-  }
-
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    touch-action: pan-y;
-  }
-
-  .hito {
-    display: grid;
-    grid-template-columns: 5rem 2.5rem 1fr;
-    gap: 0 1.25rem;
-    align-items: start;
-  }
-
-  .hito-año {
-    font-family: 'Sora', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #0834b7;
-    padding-top: 0.15rem;
-    text-align: right;
-    letter-spacing: -0.03em;
-  }
-
-  .hito-connector {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-  }
-
-  .hito-dot {
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: #0834b7;
-    border: 3px solid #edf2ff;
-    box-shadow: 0 0 0 2px #0834b7;
-    flex-shrink: 0;
-    margin-top: 0.2rem;
-  }
-
-  .hito-line {
-    width: 2px;
-    flex: 1;
-    min-height: 3rem;
-    background: linear-gradient(180deg, #0834b7 0%, rgba(8, 52, 183, 0.15) 100%);
-    margin-top: 4px;
-  }
-
-  .hito-content {
-    padding-bottom: 2.5rem;
-  }
-
-  .hito-content h3 {
-    font-family: 'Sora', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #13203a;
-    margin: 0 0 0.45rem;
-    letter-spacing: -0.03em;
-  }
-
-  .hito-content p {
-    color: #4a5c73;
-    font-size: 0.96rem;
-    line-height: 1.72;
+  .hero-photo {
     margin: 0;
-    max-width: 56ch;
   }
 
-  /* ── Galería ──────────────────────────── */
-  .galeria-section {
-    padding: 3.5rem 0 5rem;
-    border-top: 1px solid rgba(18, 63, 184, 0.08);
-  }
-
-  .galeria-header {
-    margin-bottom: 2.5rem;
-  }
-
-  /* ── Stack ────────────────────────────── */
-  .stack-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .stack {
-    position: relative;
-    width: min(100%, 520px);
-    aspect-ratio: 4 / 3;
-  }
-
-  .stack-card {
-    position: absolute;
-    inset: 0;
-    border-radius: 1.25rem;
-    overflow: hidden;
-    box-shadow: 0 18px 50px rgba(8, 52, 183, 0.14);
-    cursor: grab;
-    user-select: none;
-    will-change: transform, opacity;
-    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, box-shadow 300ms ease;
-  }
-
-  .stack-card img {
+  .hero-photo img,
+  .hito-foto img,
+  .galeria-item img {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
-    display: block;
-    pointer-events: none;
+    background: #dfe8fa;
   }
 
-  /* posiciones en el stack (se asignan via JS) */
-  .stack-card[data-pos="0"] {
-    transform: rotate(0deg) translateY(0px) scale(1);
-    z-index: 10;
-    box-shadow: 0 22px 55px rgba(8, 52, 183, 0.18);
-  }
-  .stack-card[data-pos="1"] {
-    transform: rotate(2.5deg) translateY(6px) scale(0.97);
-    z-index: 9;
-    opacity: 0.85;
-  }
-  .stack-card[data-pos="2"] {
-    transform: rotate(-2deg) translateY(12px) scale(0.94);
-    z-index: 8;
-    opacity: 0.6;
-  }
-  .stack-card[data-pos="3"] {
-    transform: rotate(1.5deg) translateY(18px) scale(0.91);
-    z-index: 7;
-    opacity: 0.35;
-  }
-  .stack-card[data-pos-hidden] {
-    opacity: 0;
-    pointer-events: none;
-    z-index: 1;
+  .hero-photo img {
+    aspect-ratio: 4 / 3;
+    border-radius: 1.75rem;
+    border: 1px solid rgba(18, 63, 184, 0.14);
+    box-shadow: 0 24px 55px rgba(18, 53, 135, 0.18);
   }
 
-  /* animación salida izquierda */
-  .stack-card.exit-left {
-    transform: translateX(-110%) rotate(-12deg) !important;
-    opacity: 0 !important;
-    transition: transform 350ms cubic-bezier(0.55, 0, 1, 0.45), opacity 300ms ease !important;
-  }
-  .stack-card.exit-right {
-    transform: translateX(110%) rotate(12deg) !important;
-    opacity: 0 !important;
-    transition: transform 350ms cubic-bezier(0.55, 0, 1, 0.45), opacity 300ms ease !important;
+  .hero-photo figcaption,
+  .archivo-nota {
+    margin-top: 0.7rem;
+    color: #44546c;
+    font-size: 0.86rem;
   }
 
-  .stack-controls {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
-  .stack-btn {
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 999px;
-    border: 1px solid rgba(8, 52, 183, 0.18);
-    background: rgba(255, 255, 255, 0.9);
-    color: #0a36b3;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(8, 52, 183, 0.1);
-    transition: transform 160ms ease, box-shadow 160ms ease;
-  }
-  .stack-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(8, 52, 183, 0.18);
-  }
-
-  .stack-counter {
-    font-family: 'Sora', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #52637a;
-    min-width: 4rem;
+  /* ── Fe ── */
+  .faith {
+    max-width: calc(46rem + 3rem);
     text-align: center;
   }
 
-  /* ── Cierre ───────────────────────────── */
-  .cierre-section {
-    padding: 4rem 1.5rem 5rem;
-    width: min(100%, 1100px);
-    margin: 0 auto;
+  .faith h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+    color: #0834b7;
   }
 
-  .cierre-card {
-    padding: 2.5rem 2.25rem;
-    border-radius: 1.75rem;
-    background: linear-gradient(135deg, #101b33 0%, #15223c 100%);
-    box-shadow: 0 20px 50px rgba(17, 27, 51, 0.2);
-    max-width: 680px;
-  }
-
-  .cierre-kicker {
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #7b96c8;
-    margin: 0 0 0.75rem;
-  }
-
-  .cierre-texto {
-    color: #c7d4e8;
+  .faith p {
+    margin: 1rem auto 0;
+    max-width: 40rem;
+    color: #3a4a63;
+    font-size: 1.05rem;
     line-height: 1.75;
-    font-size: 0.98rem;
-    margin: 0 0 1.5rem;
+  }
+
+  /* ── Línea de tiempo ── */
+  .timeline-section {
+    scroll-margin-top: 5rem;
+  }
+
+  .timeline {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 0.45rem;
+    width: 2px;
+    background: linear-gradient(180deg, #0834b7 0%, rgba(8, 52, 183, 0.18) 100%);
+  }
+
+  .hito {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center;
+    padding-left: 2.25rem;
+  }
+
+  .hito::before {
+    content: '';
+    position: absolute;
+    top: 0.55rem;
+    left: 0;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    background: #0834b7;
+    box-shadow: 0 0 0 4px #e7efff;
+  }
+
+  .hito--sin-foto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hito--sin-foto .hito-texto {
+    max-width: 40rem;
+    padding: 1.5rem 1.6rem;
+    border-radius: 1.5rem;
+    background: #ffffff;
+    border: 1px solid rgba(18, 63, 184, 0.12);
+    box-shadow: 0 14px 34px rgba(17, 49, 125, 0.08);
+  }
+
+  .hito-año {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: #0834b7;
+  }
+
+  .hito-texto h3 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+  }
+
+  .hito-texto > p:not(.hito-año) {
+    margin: 0.6rem 0 0;
+    max-width: 52ch;
+    color: #3a4a63;
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .hito-foto {
+    margin: 0;
+  }
+
+  .hito-foto img {
+    aspect-ratio: 4 / 3;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(18, 63, 184, 0.12);
+    box-shadow: 0 18px 40px rgba(18, 53, 135, 0.14);
+  }
+
+  .archivo-nota {
+    margin-top: 1.5rem;
+    padding-left: 2.25rem;
+  }
+
+  /* ── Galería ── */
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .galeria-item {
+    margin: 0;
+  }
+
+  .galeria-item img {
+    aspect-ratio: 4 / 3;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(18, 63, 184, 0.1);
+  }
+
+  .archivo {
+    margin-top: 1.25rem;
+  }
+
+  .archivo summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(8, 52, 183, 0.2);
+    background: #ffffff;
+    color: #16305a;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .archivo summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .archivo summary:hover {
+    color: #0834b7;
+    border-color: #0834b7;
+  }
+
+  .archivo :global(.archivo-chevron) {
+    transition: transform 180ms ease;
+  }
+
+  .archivo[open] :global(.archivo-chevron) {
+    transform: rotate(180deg);
+  }
+
+  .galeria--archivo {
+    margin-top: 1rem;
+  }
+
+  /* ── Cierre ── */
+  .cierre-panel {
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: 2rem;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.16), transparent 34%),
+      linear-gradient(160deg, #1c4fe0 0%, #0834b7 60%, #062a93 100%);
+    color: #ffffff;
+    box-shadow: 0 24px 50px rgba(8, 52, 183, 0.28);
+  }
+
+  .cierre-panel h2 {
+    max-width: 22ch;
+    color: #ffffff;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .cierre-panel p {
+    max-width: 44rem;
+    margin: 1rem 0 0;
+    color: #e3ebff;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .cierre-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
   }
 
   .cierre-btn {
+    padding: 0.85rem 1.3rem;
+    font-size: 0.92rem;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    color: #ffffff;
+  }
+
+  .cierre-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .cierre-btn--primary {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #0834b7;
+  }
+
+  .cierre-btn--primary:hover {
+    background: #eef4ff;
+  }
+
+  .cierre-link {
     display: inline-flex;
     align-items: center;
-    padding: 0.8rem 1.4rem;
-    border-radius: 0.9rem;
-    background: linear-gradient(180deg, #2a5ae3 0%, #0834b7 100%);
-    color: white;
+    gap: 0.4rem;
+    min-height: 44px;
+    margin-top: 0.9rem;
+    color: #ffffff;
     font-weight: 800;
-    font-size: 0.88rem;
-    text-decoration: none;
-    box-shadow: 0 8px 20px rgba(8, 52, 183, 0.35);
-    transition: transform 160ms ease;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
-  .cierre-btn:hover { transform: translateY(-2px); }
-
-  /* ── Reveal ───────────────────────────── */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 600ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  [data-reveal].visible { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] { opacity: 1; transform: none; transition: none; }
+  /* ── Pie ── */
+  .footer {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: 4rem 1.5rem 0;
   }
 
-  /* ── Responsive ───────────────────────── */
-  @media (max-width: 640px) {
-    .hito {
-      grid-template-columns: 3.5rem 2rem 1fr;
-      gap: 0 0.75rem;
+  .footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(18, 63, 184, 0.12);
+  }
+
+  .footer-main p {
+    margin: 0.3rem 0 0;
+    color: #3a4a63;
+    line-height: 1.6;
+  }
+
+  .footer-main .footer-name {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #13203a;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    color: #30435f;
+    font-weight: 700;
+  }
+
+  .subfooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-top: 1rem;
+    color: #4a5a72;
+    font-size: 0.9rem;
+  }
+
+  .subfooter p {
+    margin: 0;
+  }
+
+  .subfooter-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+  }
+
+  .subfooter-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #4e617c;
+    font-weight: 700;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1100px) {
+    .nav-secondary {
+      display: none;
     }
-    .hito-año { font-size: 0.88rem; }
-    .foto-grid { grid-template-columns: repeat(2, 1fr); }
-    .cierre-card { padding: 1.75rem 1.25rem; }
+  }
+
+  @media (max-width: 860px) {
+    .topbar {
+      padding: 0.75rem 1rem;
+    }
+
+    .nav-links,
+    .nav-actions {
+      display: none;
+    }
+
+    .nav-donate-mobile {
+      display: inline-flex;
+      padding: 0.6rem 1.1rem;
+    }
+
+    .brand-copy {
+      font-size: 1.55rem;
+    }
+
+    .brand-mark {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hito {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .galeria {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .section {
+      padding-top: 3.75rem;
+    }
+
+    .hero-actions,
+    .cierre-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .primary-action,
+    .secondary-action,
+    .cierre-btn {
+      width: 100%;
+    }
+
+    .faith {
+      text-align: left;
+    }
+
+    .hito-foto img,
+    .hero-photo img {
+      border-radius: 1.25rem;
+    }
+
+    .galeria {
+      gap: 0.6rem;
+    }
+
+    .galeria-item img {
+      border-radius: 0.9rem;
+    }
+
+    .hito--sin-foto .hito-texto {
+      padding: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-cta,
+    .nav-secondary,
+    .primary-action,
+    .secondary-action,
+    .cierre-btn,
+    .archivo :global(.archivo-chevron) {
+      transition: none;
+    }
+
+    .nav-cta:hover,
+    .nav-secondary:hover,
+    .primary-action:hover,
+    .secondary-action:hover,
+    .cierre-btn:hover {
+      transform: none;
+    }
   }
 </style>
-
-<script>
-  // ── Reveal ────────────────────────────────────────────────────
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) {
-        const el = e.target as HTMLElement;
-        const delay = parseInt(el.style.getPropertyValue('--delay') || '0');
-        setTimeout(() => el.classList.add('visible'), delay);
-        io.unobserve(el);
-      }
-    }),
-    { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
-  );
-  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-
-  // ── Stack carousel ────────────────────────────────────────────
-  const stack = document.getElementById('foto-stack');
-  const counter = document.getElementById('stack-counter');
-  const btnPrev = document.getElementById('stack-prev');
-  const btnNext = document.getElementById('stack-next');
-
-  if (stack) {
-    const cards = Array.from(stack.querySelectorAll<HTMLElement>('.stack-card'));
-    const total = cards.length;
-    let current = 0;
-
-    const updatePositions = () => {
-      cards.forEach((card, i) => {
-        const rel = (i - current + total) % total;
-        card.removeAttribute('data-pos');
-        card.removeAttribute('data-pos-hidden');
-        if (rel < 4) {
-          card.setAttribute('data-pos', String(rel));
-        } else {
-          card.setAttribute('data-pos-hidden', '');
-        }
-      });
-      if (counter) counter.textContent = `${current + 1} / ${total}`;
-    };
-
-    const advance = (dir: 'left' | 'right') => {
-      const topCard = cards.find(c => c.getAttribute('data-pos') === '0');
-      if (!topCard) return;
-
-      topCard.classList.add(dir === 'left' ? 'exit-left' : 'exit-right');
-      current = dir === 'left'
-        ? (current + 1) % total
-        : (current - 1 + total) % total;
-
-      setTimeout(() => {
-        topCard.classList.remove('exit-left', 'exit-right');
-        updatePositions();
-      }, 360);
-    };
-
-    updatePositions();
-
-    btnNext?.addEventListener('click', () => advance('left'));
-    btnPrev?.addEventListener('click', () => advance('right'));
-
-    // Teclado
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') advance('left');
-      if (e.key === 'ArrowLeft') advance('right');
-    });
-
-    // Swipe táctil
-    let touchStartX = 0;
-    stack.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    stack.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 40) advance(dx < 0 ? 'left' : 'right');
-    });
-  }
-</script>
