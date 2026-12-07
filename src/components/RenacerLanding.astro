@@ -4,6 +4,12 @@ import LucideIcon from './LucideIcon.astro';
 import { listPrograms } from '../lib/programs';
 import logoRenacer from '../assets/logo-renacer-sin-fondo.png';
 
+// TODO: reemplazar por link Reveniu de aporte único general
+const aporteUnicoHref = 'https://app.reveniu.com/checkout-custom-link/xJLtn9DYU7iT1FL81lmHthgaQRVzoeFj';
+const whatsappNumero = '56976233481';
+const whatsappVoluntariadoHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, me gustaría ser voluntario/a. ¿Cómo puedo participar?')}`;
+const whatsappContactoHref = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Hola Renacer, quiero hacer una consulta.')}`;
+
 const programas = await listPrograms();
 const proyectos = programas.filter((programa) => programa.tienePagina);
 const programasActivos = programas.filter((programa) => programa.estado === 'Activo').length;
@@ -78,10 +84,9 @@ const focosHero = [
     </a>
 
     <div class="nav-links">
-      <a href="#nosotros">Nosotros</a>
       <a href="/historia/">Historia</a>
-      <a href="#pilares">Qué hacemos</a>
       <a href="#proyectos">Programas</a>
+      <a href="#donar">Donar</a>
       <a href="#contacto">Contacto</a>
     </div>
 
@@ -90,13 +95,13 @@ const focosHero = [
         <LucideIcon name="HeartHandshake" size={18} />
         Colaborar mensualmente
       </a>
-      <a class="nav-cta" href="#contacto">
-        <LucideIcon name="ArrowRight" size={18} />
+      <a class="nav-cta" href={whatsappVoluntariadoHref} target="_blank" rel="noopener noreferrer">
+        <LucideIcon name="MessageCircle" size={18} />
         Ser voluntario
       </a>
     </div>
 
-    <a class="nav-secondary nav-collab-mobile" href="/colaboradormensual/">
+    <a class="nav-secondary nav-collab-mobile" href="#donar">
       <LucideIcon name="HeartHandshake" size={15} />
       Colaborar
     </a>
@@ -107,13 +112,20 @@ const focosHero = [
   </nav>
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <a href="#nosotros" class="mobile-link">Nosotros</a>
     <a href="/historia/" class="mobile-link">Historia</a>
-    <a href="#pilares" class="mobile-link">Qué hacemos</a>
     <a href="#proyectos" class="mobile-link">Programas</a>
+    <a href="#donar" class="mobile-link">Donar</a>
     <a href="#contacto" class="mobile-link">Contacto</a>
     <a href="/colaboradormensual/" class="mobile-link">Colaborar mensualmente</a>
-    <a href="#contacto" class="mobile-link mobile-link--cta">Ser voluntario</a>
+    <a
+      href={whatsappVoluntariadoHref}
+      class="mobile-link mobile-link--cta"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <LucideIcon name="MessageCircle" size={18} />
+      Ser voluntario por WhatsApp
+    </a>
   </div>
 
   <a class="campaign-banner" href="/lukaton">
@@ -147,13 +159,13 @@ const focosHero = [
         </p>
 
         <div class="hero-actions">
-          <a class="primary-action" href="#proyectos">
+          <a class="primary-action" href="#donar">
+            <LucideIcon name="HeartHandshake" size={18} />
+            Donar a Renacer
+          </a>
+          <a class="secondary-action" href="#proyectos">
             <LucideIcon name="ArrowRight" size={18} />
             Ver programas
-          </a>
-          <a class="secondary-action" href="#contacto">
-            <LucideIcon name="HeartHandshake" size={18} />
-            Contactar a Renacer
           </a>
         </div>
 
@@ -279,27 +291,117 @@ const focosHero = [
     </div>
   </section>
 
+  <section class="section donate-section reveal" id="donar" aria-labelledby="donar-titulo">
+    <div class="section-heading reveal-item">
+      <p class="eyebrow">Donar</p>
+      <h2 id="donar-titulo">Tu aporte sostiene la acogida de cada día.</h2>
+      <p>
+        Elige cómo quieres acompañar a las familias de Quillota. Todos los aportes se hacen de forma
+        segura a través de Reveniu.
+      </p>
+    </div>
+
+    <div class="donate-layout reveal-item">
+      <article class="donate-main">
+        <span class="donate-tag">
+          <LucideIcon name="Repeat" size={16} />
+          Recomendado
+        </span>
+        <h3>Aporte mensual</h3>
+        <p>
+          Un compromiso constante nos permite planificar el Comedor Solidario, la Canasta Familiar y
+          el resto de los programas durante todo el año.
+        </p>
+        <ul class="donate-tiers" aria-label="Algunos tramos de aporte mensual">
+          <li><strong>Desde $1.000</strong> Gesto Solidario</li>
+          <li><strong>$5.000</strong> Semilla Solidaria</li>
+          <li><strong>$10.000</strong> Brote de Esperanza</li>
+        </ul>
+        <a class="donate-button donate-button--primary" href="/colaboradormensual/">
+          Colaborar mensualmente
+          <LucideIcon name="ArrowRight" size={18} />
+        </a>
+      </article>
+
+      <div class="donate-side">
+        <article class="donate-option">
+          <div>
+            <h3>Aporte único</h3>
+            <p>Haz una donación por una vez, con el monto que tú elijas.</p>
+          </div>
+          <a
+            class="donate-button donate-button--secondary"
+            href={aporteUnicoHref}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+          >
+            Donar una vez
+            <LucideIcon name="ArrowUpRight" size={18} />
+          </a>
+        </article>
+
+        <article class="donate-option donate-option--campaign">
+          <div>
+            <p class="donate-kicker">
+              <LucideIcon name="Gift" size={16} />
+              Campaña actual
+            </p>
+            <h3>Lukatón Navideña</h3>
+            <p>Desde $1.000, ayúdanos a hacer posible la fiesta de Navidad de Renacer.</p>
+          </div>
+          <a class="donate-button donate-button--secondary" href="/lukaton">
+            Ver la Lukatón
+            <LucideIcon name="ArrowRight" size={18} />
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer reveal" id="contacto">
     <div class="footer-brand-block reveal-item">
-      <p class="eyebrow">Contacto</p>
-      <h2>Renacer trabaja desde Quillota con foco social, ecológico e inclusivo.</h2>
+      <h2>Conversemos. Estamos en Alfaro 1000, Quillota.</h2>
       <p>
-        Si quieres coordinar apoyo, voluntariado, donaciones o una visita institucional, este es el
-        punto de entrada para conversar con el equipo.
+        Escríbenos si quieres ser voluntario/a, apoyar a las familias, coordinar una donación o
+        visitarnos. Te responderemos con gusto.
       </p>
+      <div class="footer-actions">
+        <a
+          class="primary-action"
+          href={whatsappContactoHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <LucideIcon name="MessageCircle" size={18} />
+          Escríbenos por WhatsApp
+        </a>
+        <a
+          class="secondary-action"
+          href={whatsappVoluntariadoHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <LucideIcon name="HeartHandshake" size={18} />
+          Ser voluntario
+        </a>
+      </div>
     </div>
 
     <div class="footer-grid">
       <div class="footer-card reveal-item">
         <h3>Canales directos</h3>
         <div class="footer-list">
-          <a href="mailto:contacto@familiarenacer.cl">
-            <LucideIcon name="Mail" size={18} />
-            contacto@familiarenacer.cl
+          <a href={whatsappContactoHref} target="_blank" rel="noopener noreferrer">
+            <LucideIcon name="MessageCircle" size={18} />
+            WhatsApp +56 9 7623 3481
           </a>
           <a href="tel:+56976233481">
             <LucideIcon name="Phone" size={18} />
-            +56 9 7623 3481
+            Llamar al +56 9 7623 3481
+          </a>
+          <a href="mailto:contacto@familiarenacer.cl">
+            <LucideIcon name="Mail" size={18} />
+            contacto@familiarenacer.cl
           </a>
           <p>
             <LucideIcon name="MapPin" size={18} />
@@ -1380,6 +1482,225 @@ const focosHero = [
       grid-template-columns: 1fr;
     }
   }
+
+  /* ── Donar, WhatsApp y navegación ── */
+  .nav-links a[aria-current='true'] {
+    color: #0834b7;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+
+  .mobile-link--cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nav-collab-mobile.nav-collab-mobile {
+    min-height: 44px;
+  }
+
+  .primary-action,
+  .secondary-action {
+    min-height: 44px;
+  }
+
+  .donate-section {
+    scroll-margin-top: 5rem;
+  }
+
+  .donate-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .donate-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.16), transparent 34%),
+      linear-gradient(160deg, #1c4fe0 0%, #0834b7 60%, #062a93 100%);
+    color: #ffffff;
+    box-shadow: 0 24px 50px rgba(8, 52, 183, 0.28);
+  }
+
+  .donate-main h3 {
+    color: #ffffff;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .donate-main p {
+    margin: 0;
+    color: #e3ebff;
+    line-height: 1.65;
+  }
+
+  .donate-tag,
+  .donate-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .donate-tag {
+    align-self: flex-start;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  .donate-kicker {
+    color: #0834b7;
+  }
+
+  .donate-tiers {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .donate-tiers li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e3ebff;
+    font-size: 0.92rem;
+  }
+
+  .donate-tiers strong {
+    min-width: 7.2rem;
+    color: #ffffff;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .donate-side {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .donate-option {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.4rem;
+    border-radius: 1.5rem;
+    background: #ffffff;
+    border: 1px solid rgba(8, 52, 183, 0.14);
+  }
+
+  .donate-option--campaign {
+    background: #fff8ea;
+    border-color: rgba(18, 62, 52, 0.18);
+  }
+
+  .donate-option--campaign .donate-kicker {
+    color: #123e34;
+  }
+
+  .donate-option h3 {
+    margin-top: 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  .donate-option p:not(.donate-kicker) {
+    margin: 0.45rem 0 0;
+    color: #4f6280;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  .donate-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .donate-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .donate-button:focus-visible,
+  .footer-actions a:focus-visible {
+    outline: 3px solid #ffb547;
+    outline-offset: 3px;
+  }
+
+  .donate-button--primary {
+    margin-top: auto;
+    align-self: flex-start;
+    background: #ffffff;
+    color: #0834b7;
+  }
+
+  .donate-button--secondary {
+    align-self: flex-start;
+    border: 2px solid #0834b7;
+    color: #0834b7;
+    background: transparent;
+  }
+
+  .donate-button--secondary:hover {
+    background: #0834b7;
+    color: #ffffff;
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.3rem;
+  }
+
+  .footer-list a {
+    min-height: 44px;
+  }
+
+  @media (max-width: 960px) {
+    .donate-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .donate-button,
+    .footer-actions a {
+      width: 100%;
+      align-self: stretch;
+    }
+
+    .footer-actions {
+      flex-direction: column;
+    }
+  }
 </style>
 
 <script>
@@ -1580,4 +1901,48 @@ const focosHero = [
     initHeroPointer();
   }
 
+</script>
+
+<script>
+  // ── Link activo en la navegación según la sección visible ─────
+  const navSectionLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]')
+  );
+  const navSections = navSectionLinks
+    .map((link) => document.querySelector<HTMLElement>(link.getAttribute('href') ?? ''))
+    .filter((section): section is HTMLElement => Boolean(section));
+
+  if (navSections.length && 'IntersectionObserver' in window) {
+    const setActive = (id: string | null) => {
+      navSectionLinks.forEach((link) => {
+        if (id && link.getAttribute('href') === `#${id}`) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const visible = new Map<string, number>();
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
+          else visible.delete(entry.target.id);
+        });
+        let best: string | null = null;
+        let bestRatio = 0;
+        visible.forEach((ratio, id) => {
+          if (ratio > bestRatio) {
+            best = id;
+            bestRatio = ratio;
+          }
+        });
+        setActive(best);
+      },
+      { rootMargin: '-30% 0px -50% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] }
+    );
+
+    navSections.forEach((section) => navObserver.observe(section));
+  }
 </script>
